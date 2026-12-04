@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="student.html" class="nav-brand">PRESIDO-CBT</a>
+      <div class="nav-actions">
+        <a href="exam-list.html" class="button ghost">Exams</a>
+        <a href="results.html" class="button ghost">My Results</a>
+        <a href="feed.html" class="button ghost">Feed</a>
+        <a href="chat.html" class="button ghost">Messages</a>
+        <a href="profile.html" class="button ghost">Profile</a>
+        <a href="support.html" class="button ghost">Support</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="student.html">Student Portal</a></nav>
+    <div class="section-header">
+      <div>
+        <h1 id="welcome">Student Portal</h1>
+        <p class="section-note">Take an available exam or review a previous attempt.</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-available">-</div><div class="stat-label">Available Exams</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-completed">-</div><div class="stat-label">Completed</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-average">-</div><div class="stat-label">Average Score</div></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-header">
+        <div><h2>Available Exams</h2><p class="section-note">Only published exams currently open are shown.</p></div>
+        <a href="exam-list.html" class="button secondary">All Exams</a>
+      </div>
+      <div id="student-exams" class="subjects-grid" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <div><h2>Recent Results</h2><p class="section-note">Your latest submitted attempts.</p></div>
+        <a href="results.html" class="button secondary">View All Results</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Exam</th><th>Score</th><th>Percentage</th><th>Status</th><th>Submitted</th></tr></thead>
+          <tbody id="recent-results"><tr><td colspan="5"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Student Portal</h4><p>Take available exams and track your submitted results.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="student.html">Dashboard</a></li><li><a href="exam-list.html">Available Exams</a></li><li><a href="results.html">My Results</a></li></ul></div>
+        <div class="footer-col"><h4>Need Help?</h4><ul><li><a href="index.html">Portal Home</a></li><li><a href="#" onclick="window.cbtAuth.logout(); return false;">Logout</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const user = await window.cbtAuth.initAuth();
+      if (!user) { location.href = window.cbtAuth.loginPath(); return; }
+      document.getElementById('welcome').textContent = `Welcome, ${user.full_name || user.email}`;
+
+      try {
+        const [{ data: exams, error: examError }, { data: sessions, error: sessionError }] = await Promise.all([
+          window.supabase.from('exams').select('*, courses(name, code, departments(name))').eq('status', 'published').order('created_at', { ascending: false }),
+          window.supabase.from('exam_sessions').select('*, exams(title, total_questions, pass_mark), courses(name, code)').eq('student_id', user.id).order('start_time', { ascending: false }),
+        ]);
+        if (examError) throw examError;
+        if (sessionError) throw sessionError;
+
+        const now = new Date();
+        const openExams = (exams || []).filter((exam) => {
+          const starts = !exam.start_time || new Date(exam.start_time) <= now;
+          const ends = !exam.end_time || new Date(exam.end_time) >= now;
+          return starts && ends;
+        });
+        document.getElementById('stat-available').textContent = openExams.length;
+
+        const completed = (sessions || []).filter((session) => session.status !== 'in_progress');
+        document.getElementById('stat-completed').textContent = completed.length;
+        const percentages = completed.filter((session) => sessionTotal(session) > 0)
+          .map((session) => (Number(session.score) / sessionTotal(session)) * 100);
+        document.getElementById('stat-average').textContent = percentages.length
+          ? `${Math.round(percentages.reduce((sum, value) => sum + value, 0) / percentages.length)}%`
+          : '-';
+
+        const grid = document.getElementById('student-exams');
+        grid.innerHTML = openExams.length ? '' : '<div class="empty-state"><h3>No exams are open right now.</h3><p>Check back later or contact your administrator.</p></div>';
+        openExams.forEach((exam) => {
+          const card = document.createElement('article');
+          card.className = 'subject-card';
+          card.innerHTML = `
+            <span class="subject-icon">&#128213;</span>
+            <h3>${escapeHtml(exam.title)}</h3>
+            <p class="muted">${escapeHtml(exam.courses?.name || 'General')} ${exam.courses?.code ? `(${escapeHtml(exam.courses.code)})` : ''}</p>
+            <div class="subject-meta">
+              <span>${exam.total_questions} questions</span>
+              <span>${exam.duration_minutes} minutes</span>
+            </div>
+            <a class="button primary" href="exam.html?exam=${encodeURIComponent(exam.id)}">Start Exam</a>`;
+          grid.appendChild(card);
+        });
+
+        const recent = document.getElementById('recent-results');
+        recent.innerHTML = completed.slice(0, 5).map((session) => resultRow(session)).join('')
+          || '<tr><td colspan="5">No submitted exams yet.</td></tr>';
+      } catch (error) {
+        console.error('Student portal error', error);
+        document.getElementById('student-exams').innerHTML = '<div class="empty-state"><h3>Unable to load exams.</h3><p>Make sure the database schema has been applied.</p></div>';
+        document.getElementById('recent-results').innerHTML = '<tr><td colspan="5"><div class="empty-state"><h3>Unable to load results.</h3></div></td></tr>';
+        window.showToast?.('The student portal could not load all data.', 'error');
+      }
+    })();
+
+    function sessionTotal(session) {
+      return Number(session.total_questions || session.exams?.total_questions) || 0;
+    }
+
+    function resultRow(session) {
+      const total = sessionTotal(session);
+      const percent = total ? Math.round((Number(session.score) / total) * 100) : null;
+      const passMark = Number(session.exams?.pass_mark || 50);
+      const passed = percent !== null && percent >= passMark;
+      return `<tr>
+        <td data-label="Exam"><strong>${escapeHtml(session.exams?.title || session.courses?.name || 'Exam')}</strong></td>
+        <td data-label="Score">${session.score}${total ? ` / ${total}` : ''}</td>
+        <td data-label="Percentage">${percent === null ? '-' : `${percent}%`}</td>
+        <td data-label="Status">${percent === null
+          ? `<span class="badge badge-student">${escapeHtml(session.status)}</span>`
+          : `<span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? 'Passed' : 'Not passed'}</span>`}</td>
+        <td data-label="Submitted">${session.submitted_at ? new Date(session.submitted_at).toLocaleDateString() : '-'}</td>
+      </tr>`;
+    }
+  </script>
+</body>
+</html>

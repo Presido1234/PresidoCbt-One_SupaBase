@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | University Computer-Based Testing</title>
+  <meta name="description" content="PRESIDO-CBT is a secure computer-based testing portal. Students sit timed, auto-graded exams in the browser; administrators manage courses, question banks, exams, users, and sessions from one dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-brand"><img class="nav-brand-icon" src="favicon.svg" width="28" height="28" alt="" />PRESIDO-CBT</a>
+      <ul class="nav-menu">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+         <li><a href="#integrity">Exam integrity</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-actions">
+        <button class="button ghost sm" onclick="openAuth('login')">Login</button>
+        <button class="button primary sm" onclick="openAuth('register')">Create Account</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero home-hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">PRESIDO-CBT &middot; University computer-based testing</p>
+          <h1>Exams that are clear, secure, and fair.</h1>
+          <p class="hero-lead">Students sit timed, auto-graded exams in the browser. Administrators build question banks, schedule exams, review sessions, and manage users &mdash; all from one secure portal.</p>
+          <div class="hero-actions">
+            <button class="button primary" onclick="openAuth('login')">Login</button>
+            <button class="button secondary" onclick="openAuth('register')">Create Account</button>
+            <a class="button ghost" href="#how-it-works">See how it works</a>
+          </div>
+         </div>
+
+        <div class="hero-visual">
+          <div class="hero-panel" aria-hidden="true">
+            <div class="hero-panel-top">
+              <span class="hero-panel-badge">Live exam</span>
+              <span class="hero-panel-timer">12:30</span>
+            </div>
+            <h3>CSC 301 &middot; Mid-Semester Test</h3>
+            <p class="hero-panel-progress">Question 3 of 20 &middot; 7 answered</p>
+            <div class="hero-panel-bar"><span style="width:35%;"></span></div>
+            <p class="hero-panel-question">Which data structure provides constant-time average lookup by key?</p>
+            <ul class="hero-panel-options">
+              <li><span class="opt-key">A</span> Linked list</li>
+              <li class="selected"><span class="opt-key">B</span> Hash table</li>
+              <li><span class="opt-key">C</span> Binary tree</li>
+              <li><span class="opt-key">D</span> Stack</li>
+            </ul>
+            <div class="hero-panel-foot">
+              <span class="save-dot">Answers saved automatically</span>
+              <span class="nav-keys"><kbd>N</kbd> next <kbd>P</kbd> prev</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Key facts">
+      <div class="container trust-grid">
+        <div class="trust-item"><strong>Timed &amp; locked</strong><span>Server-enforced countdown, auto-submit on expiry</span></div>
+        <div class="trust-item"><strong>Auto-graded</strong><span>A&ndash;D multiple choice scored instantly, with explanations</span></div>
+        <div class="trust-item"><strong>Nothing lost</strong><span>Every answer auto-saved; sessions can resume</span></div>
+        <div class="trust-item"><strong>Exam lock</strong><span>Community features disabled during an active attempt</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything a testing day needs</h2>
+          <p class="section-sub">Built for students who need clarity under time pressure and administrators who need control without paperwork.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#9201;</div>
+            <h3>Secure timed exam sessions</h3>
+            <p>Countdown timer with warnings, answers auto-saved after every change, resume after connection loss, and automatic submit-and-lock when time expires. Session state is enforced server-side, not just in the interface.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#9678;</div>
+            <h3>Navigation that never loses your place</h3>
+            <p>Question panel marks answered items, jump to any question, adjustable font size, and keyboard navigation (N/P, number keys, Enter). Review everything before you submit.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#10003;</div>
+            <h3>Auto-grading with explanations</h3>
+            <p>Four-option (A&ndash;D) multiple choice graded the moment you submit. Per-question explanations, difficulty tags, topics, and a full results view so learning continues after the score.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#10024;</div>
+            <h3>AI-assisted question authoring</h3>
+            <p>Generate draft questions from your own course material, then edit, check duplicates, and approve them in a review queue. Nothing reaches students without admin review.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#9881;</div>
+            <h3>Complete administration</h3>
+            <p>Courses &amp; question bank, exam scheduling, user management, session monitoring, activity logs, and system settings in one role-protected dashboard. Role-based access keeps students out of admin areas.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128172;</div>
+            <h3>Communication built around exams</h3>
+            <p>Announcements, notifications, support tickets, direct messages, and a course community &mdash; all automatically locked while an attempt is in progress so interaction can never become a cheating channel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From account to results in four steps</h2>
+        </header>
+
+        <div class="role-columns">
+          <div class="track-card">
+            <h3>For students</h3>
+            <ol class="steps">
+              <li><span class="step-num">1</span><div><strong>Sign in</strong><p>Use your @gmail.com email account. You land on your student portal.</p></div></li>
+              <li><span class="step-num">2</span><div><strong>Find your exam</strong><p>Browse available exams for your courses and check the schedule and rules.</p></div></li>
+              <li><span class="step-num">3</span><div><strong>Answer and submit</strong><p>A timer runs, answers save as you go, and you can review flagged questions before submitting. The exam locks when time ends.</p></div></li>
+              <li><span class="step-num">4</span><div><strong>Check results</strong><p>See your score, review each question with its explanation, and keep learning.</p></div></li>
+            </ol>
+          </div>
+
+          <div class="track-card">
+            <h3>For administrators</h3>
+            <ol class="steps">
+              <li><span class="step-num">1</span><div><strong>Set up</strong><p>Create your account first to become administrator, then add courses and enroll students.</p></div></li>
+              <li><span class="step-num">2</span><div><strong>Build the question bank</strong><p>Write questions manually or generate AI drafts from course material; review, tag, and approve them.</p></div></li>
+              <li><span class="step-num">3</span><div><strong>Publish exams</strong><p>Choose questions, set time limits and the exam window, then publish. Schedule and shuffle where needed.</p></div></li>
+              <li><span class="step-num">4</span><div><strong>Monitor and grade</strong><p>Watch sessions, review submissions, check activity logs, and release results to students.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <section class="section section-alt" id="integrity">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Exam integrity</p>
+          <h2>Fairness is built in, not bolted on</h2>
+          <p class="section-sub">Every safeguard below is enforced on the server, not merely hidden in the interface.</p>
+        </header>
+
+        <div class="integrity-grid">
+          <div class="integrity-item"><strong>Server-enforced sessions</strong><p>Attempts, answers, and timestamps live in the database. Submission after expiry is rejected; answers are locked once submitted.</p></div>
+          <div class="integrity-item"><strong>Auto-save &amp; recovery</strong><p>Each answer is persisted immediately; dropped connections don't lose work, and a live session can resume.</p></div>
+          <div class="integrity-item"><strong>Role-protected data</strong><p>Row-level security on the database means students can only read and write their own sessions and answers; admin areas require the admin role.</p></div>
+          <div class="integrity-item"><strong>Exam lock</strong><p>While an attempt is active, forum, chat, groups, and challenges are hidden and rejected server-side. Only exam notices and a problem report remain.</p></div>
+          <div class="integrity-item"><strong>Reviewed AI content</strong><p>AI-generated questions start as drafts in a review queue; a human approves them before they can appear in an exam, with duplicate detection.</p></div>
+          <div class="integrity-item"><strong>Complete activity log</strong><p>Admins can review a full audit trail of actions across the system.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to run exams without the paperwork?</h2>
+          <p>Create your account in a minute.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="button primary" onclick="openAuth('register')">Create Account</button>
+          <button class="button secondary" onclick="openAuth('login')">Login</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>PRESIDO-CBT</h4>
+          <p>Secure computer-based testing for universities: clear exams for students, full control for administrators.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Students</h4>
+          <ul>
+            <li><a href="student.html">Student Portal</a></li>
+            <li><a href="exam-list.html">Available Exams</a></li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Administrators</h4>
+          <ul>
+            <li><a href="dashboard.html">Admin Dashboard</a></li>
+            <li><a href="dashboard.html">Courses &amp; Questions</a></li>
+            <li><a href="dashboard.html">Exams</a></li>
+            <li><a href="dashboard.html">Users &amp; Sessions</a></li>
+            <li><a href="dashboard.html">Activity Logs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Help &amp; Support</a></li>
+            <li><a href="#" onclick="openAuth('login'); return false;">Account Access</a></li>
+            <li><a href="#" onclick="openAuth('register'); return false;">Create Account</a></li>
+            <li><a href="feed.html">Announcements</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System. Access is role-protected; always sign out on shared devices.</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal login-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Account access</h3>
+        <button class="modal-close" onclick="closeAuth()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" id="login-tab" onclick="switchAuthTab('login')" role="tab" aria-selected="true">Login</button>
+        <button class="modal-tab" id="register-tab" onclick="switchAuthTab('register')" role="tab" aria-selected="false">Create Account</button>
+      </div>
+      <div class="modal-body">
+        <div id="auth-message" aria-live="polite"></div>
+
+        <div class="tab-panel active" id="panel-login">
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" autocomplete="email" placeholder="olobadeidowu@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="password-input">
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button type="button" class="password-toggle" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="button primary" style="width:100%;">Login</button>
+          </form>
+          <p class="section-note"><a href="#" id="forgot-password" onclick="return false;">Forgot password?</a></p>
+        </div>
+
+        <div class="tab-panel" id="panel-register">
+          <form id="register-form" class="register-form">
+            <div class="form-group span-2">
+              <label for="register-name">Full name</label>
+              <input id="register-name" name="full_name" autocomplete="name" placeholder="e.g. Ada Lovelace" required />
+            </div>
+            <div class="form-group span-2">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" placeholder="olobadeidowu@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
+            </div>
+            <div class="form-group span-2">
+              <label for="register-phone">Phone number</label>
+              <input id="register-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 08139394565" pattern="[0-9]{11}" maxlength="11" title="Enter an 11-digit phone number" />
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <div class="password-input">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+                <button type="button" class="password-toggle" data-toggle-password="register-password" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="register-confirm">Confirm password</label>
+              <div class="password-input">
+                <input id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required />
+                <button type="button" class="password-toggle" data-toggle-password="register-confirm" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="button primary block span-2">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.modal-tab').forEach((item) => item.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach((item) => item.classList.remove('active'));
+      document.getElementById(`${tab}-tab`).classList.add('active');
+      document.getElementById(`panel-${tab}`).classList.add('active');
+      document.querySelectorAll('.modal-tab').forEach((item) => {
+        item.setAttribute('aria-selected', String(item.id === `${tab}-tab`));
+      });
+    }
+
+    function openAuth(tab = 'login') {
+      switchAuthTab(tab);
+      document.getElementById('auth-modal').style.display = 'flex';
+      setTimeout(() => document.querySelector(`#panel-${tab} input`)?.focus(), 0);
+    }
+
+    function closeAuth() { document.getElementById('auth-modal').style.display = 'none'; }
+
+    document.getElementById('auth-modal').addEventListener('click', (event) => {
+      if (event.target === event.currentTarget) closeAuth();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAuth();
+    });
+
+    document.getElementById('forgot-password')?.addEventListener('click', async () => {
+      const email = document.getElementById('login-email').value.trim();
+      try {
+        await window.cbtAuth.forgotPassword(email);
+        window.showAuthMessage?.('auth-message', 'Check your email for a password reset link.', 'success');
+      } catch (error) {
+        window.showAuthMessage?.('auth-message', error.message || 'Could not send reset email.');
+      }
+    });
+
+    window.supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'SIGNED_IN') {
+        try {
+          const signedIn = await window.cbtAuth.initAuth();
+          if (signedIn) location.href = window.cbtAuth.portalFor(signedIn);
+        } catch { }
+      }
+    });
+
+    (async () => {
+      const user = await window.cbtAuth.initAuth();
+      if (!user) return;
+      document.getElementById('nav-actions').innerHTML = `
+        <a href="${window.cbtAuth.portalFor(user)}" class="button secondary">${user.role === 'admin' ? 'Admin Dashboard' : 'Student Portal'}</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>`;
+    })();
+  </script>
+</body>
+</html>

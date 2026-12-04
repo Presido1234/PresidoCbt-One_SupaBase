@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | Exam layout starter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout-starter.css" />
+</head>
+<body class="exam-page">
+  <div class="exam-shell">
+    <header class="exam-sticky-top">
+      <span class="exam-title">CSC 301 · Mid-Semester Test</span>
+      <span class="candidate"><span class="avatar" aria-hidden="true">IS</span> Israel Student</span>
+      <span class="spacer"></span>
+      <span class="muted" style="color:rgba(255,255,255,.8);font-size:.85rem;">Question 3 of 40 · 7 answered</span>
+      <span class="timer" aria-label="Time remaining">00:45:12</span>
+      <button class="icon-btn" aria-label="Report a problem" title="Report a problem" style="color:#fff;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+      </button>
+      <div class="progress-wrap" style="flex-basis:100%;"><div class="progress-bar"></div></div>
+    </header>
+
+    <main class="exam-main">
+      <div class="exam-body">
+        <section class="exam-card">
+          <p class="muted small">Question 3 of 40</p>
+          <h1 style="font-size:1.15rem;margin:8px 0 14px;">Which data structure provides constant-time average lookup by key?</h1>
+          <button class="opt"><span class="letter">A</span> Linked list</button>
+          <button class="opt selected"><span class="letter">B</span> Hash table</button>
+          <button class="opt"><span class="letter">C</span> Binary tree</button>
+          <button class="opt"><span class="letter">D</span> Stack</button>
+          <p class="muted small" style="margin-top:14px;">Keys A–D select an answer · N next · P previous · F flag. No links out of the exam; Browser Back warns before leaving.</p>
+        </section>
+
+        <aside class="q-nav" aria-label="Question navigator">
+          <strong>Navigator</strong>
+          <div class="q-grid">
+            <button class="q-btn answered">1</button><button class="q-btn answered">2</button><button class="q-btn current">3</button><button class="q-btn">4</button><button class="q-btn flagged">5</button>
+            <button class="q-btn answered">6</button><button class="q-btn">7</button><button class="q-btn flagged">8</button><button class="q-btn">9</button><button class="q-btn">10</button>
+          </div>
+          <div class="legend"><span>Answered = green · Flagged = amber · Current = gold ring</span></div>
+          <button class="button danger block" style="margin-top:14px;">Submit Exam</button>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="exam-footer-bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="button secondary">← Previous</button>
+        <button class="button ghost">Flag</button>
+        <button class="button ghost sm">Clear</button>
+      </div>
+      <span class="saved">Saved ✓</span>
+      <button class="button primary">Next →</button>
+    </footer>
+  </div>
+
+  <script src="js/layout-starter.js"></script>
+  <script>
+    window.addEventListener('beforeunload', function (event) { event.preventDefault(); event.returnValue = ''; });
+
+    document.addEventListener('keydown', function (event) {
+      var tag = (event.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
+      var key = event.key.toLowerCase();
+      var options = Array.prototype.slice.call(document.querySelectorAll('.opt'));
+      if (key === 'a' || key === 'b' || key === 'c' || key === 'd') {
+        var letter = key.toUpperCase();
+        options.forEach(function (opt) {
+          var mark = opt.querySelector('.letter');
+          opt.classList.toggle('selected', !!mark && mark.textContent.trim() === letter);
+        });
+        return;
+      }
+      var grid = Array.prototype.slice.call(document.querySelectorAll('.q-btn'));
+      var currentIndex = grid.findIndex(function (btn) { return btn.classList.contains('current'); });
+      if (key === 'n' || key === 'p') {
+        if (!grid.length) return;
+        var next = key === 'n' ? currentIndex + 1 : currentIndex - 1;
+        next = Math.max(0, Math.min(grid.length - 1, next < 0 ? 0 : next));
+        grid.forEach(function (btn) { btn.classList.remove('current'); });
+        grid[next].classList.add('current');
+        return;
+      }
+      if (key === 'f' && currentIndex > -1) grid[currentIndex].classList.toggle('flagged');
+    });
+  </script>
+</body>
+</html>

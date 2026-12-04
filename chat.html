@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="student.html" class="nav-brand">PRESIDO-CBT</a>
+      <div class="nav-actions">
+        <a href="feed.html" class="button ghost">Feed</a>
+        <a href="profile.html" class="button ghost">Profile</a>
+        <a href="student.html" class="button ghost">Portal</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="chat-app">
+    <div class="section-header">
+      <div><h1>Messages <span class="notification-count" id="chat-unread" hidden>0</span></h1><p class="section-note">Real-time chat with friends. Disabled during exams.</p></div>
+    </div>
+
+    <div class="chat-layout">
+      <aside class="chat-sidebar card">
+        <div class="card-header"><h2 class="card-title">Friends</h2></div>
+        <form id="friend-search-form" class="form-row">
+          <div class="form-group"><input id="friend-search-input" placeholder="Add friend by name…" /></div>
+          <button type="submit" class="button secondary sm">Add</button>
+        </form>
+        <div id="friend-search-results"></div>
+        <div id="conversation-list" class="conversation-list"><p class="muted">Loading…</p></div>
+      </aside>
+
+      <section class="chat-thread card" id="thread-section">
+        <header class="chat-thread-header" id="thread-header"><p class="muted">Select a conversation</p></header>
+        <div class="thread-messages" id="thread-messages"><p class="muted">No conversation selected.</p></div>
+        <form id="message-form" class="message-form">
+          <input id="message-input" name="body" maxlength="4000" placeholder="Type a message…" autocomplete="off" required />
+          <button type="submit" class="button primary">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

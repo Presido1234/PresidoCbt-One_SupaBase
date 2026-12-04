@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take Exam | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="exam-page">
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">PRESIDO-CBT Examination</div>
+      <div class="candidate-badge">
+        <div class="candidate-avatar" id="candidate-avatar" aria-hidden="true">ST</div>
+        <div class="candidate-meta">
+          <strong id="candidate-name">Candidate</strong>
+          <span id="candidate-exam">Exam in progress</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="exam-loading" class="card" aria-hidden="true">
+      <div class="skeleton skeleton-line short"></div>
+      <div class="skeleton skeleton-line wide"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line wide"></div>
+      <div class="skeleton skeleton-line short"></div>
+    </div>
+
+    <div id="exam-wrapper" style="display:none;">
+      <div class="exam-wrap">
+        <div class="exam-header">
+          <div>
+            <h1 id="exam-title" class="exam-title">Exam</h1>
+            <div class="muted" id="exam-course"></div>
+          </div>
+          <div class="exam-tools">
+            <div class="font-controls" aria-label="Question text size">
+              <button id="font-down" class="button secondary" aria-label="Decrease question text size">A&minus;</button>
+              <span id="font-label" class="small muted">18px</span>
+              <button id="font-up" class="button secondary" aria-label="Increase question text size">A+</button>
+            </div>
+            <div class="timer" id="timer" role="timer" aria-label="Time remaining">00:00</div>
+          </div>
+        </div>
+
+        <div class="exam-progress-row">
+          <span id="q-counter">Question 1 of 0</span>
+          <span id="save-indicator" class="save-indicator" role="status" aria-live="polite">Saved</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <div id="time-warning" class="time-warning" role="alert" hidden>5 minutes remaining.</div>
+
+        <div class="exam-layout">
+          <div class="exam-main">
+            <div id="questions-container"></div>
+            <div class="exam-footer">
+              <div class="btn-group">
+                <button id="prev-btn" class="button secondary">Previous</button>
+                <button id="next-btn" class="button secondary">Next</button>
+              </div>
+              <button id="submit-btn" class="button danger" style="display:none;">Submit Exam</button>
+            </div>
+            <p class="keyboard-hint">Keyboard: A&ndash;D to answer, N for next, P for previous.</p>
+          </div>
+
+          <aside class="question-nav-panel" id="question-nav-panel" aria-label="Question navigator">
+            <h3>Question Navigator</h3>
+            <div class="question-nav-grid" id="question-nav-grid"></div>
+            <div class="nav-legend">
+              <span><i class="legend-dot"></i>Unanswered</span>
+              <span><i class="legend-dot answered"></i>Answered</span>
+              <span><i class="legend-dot current"></i>Current</span>
+            </div>
+          </aside>
+        </div>
+        <button id="nav-toggle" class="button secondary nav-toggle" type="button" aria-controls="question-nav-panel" aria-expanded="false">Questions</button>
+      </div>
+    </div>
+
+    <div id="exam-done" style="display:none;">
+      <div class="card exam-result-card">
+        <h2 id="done-title">Exam Submitted</h2>
+        <p class="muted" id="done-message">Your answers have been submitted.</p>
+        <div class="result-score" id="done-score"></div>
+        <div id="done-status"></div>
+        <a href="index.html" id="done-link" class="button primary">Return to Portal</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const examId = params.get('exam');
+    const courseIdParam = params.get('id');
+
+    const loading = document.getElementById('exam-loading');
+    const wrapper = document.getElementById('exam-wrapper');
+    const done = document.getElementById('exam-done');
+    const examTitle = document.getElementById('exam-title');
+    const examCourse = document.getElementById('exam-course');
+    const timerEl = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const submitBtn = document.getElementById('submit-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const qCounter = document.getElementById('q-counter');
+    const progressBar = document.getElementById('progress-bar');
+    const fontLabel = document.getElementById('font-label');
+    const questionNavGrid = document.getElementById('question-nav-grid');
+    const questionNavPanel = document.getElementById('question-nav-panel');
+    const navToggle = document.getElementById('nav-toggle');
+    const saveIndicator = document.getElementById('save-indicator');
+    const timeWarning = document.getElementById('time-warning');
+
+    let user;
+    let course;
+    let exam;
+    let questions = [];
+    let currentIndex = 0;
+    let answers = {};
+    let timeLeft = 0;
+    let timerInterval = null;
+    let sessionId = null;
+    let submitted = false;
+    let saveIndicatorTimer = null;
+    let questionFontSize = Number(localStorage.getItem('questionFontSize')) || 18;
+
+    function initials(name = '') {
+      return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase() || 'ST';
+    }
+
+    function showSaveState(text, isError = false) {
+      clearTimeout(saveIndicatorTimer);
+      saveIndicator.textContent = text;
+      saveIndicator.classList.add('show');
+      saveIndicator.classList.toggle('error', isError);
+      if (!isError) {
+        saveIndicatorTimer = setTimeout(() => saveIndicator.classList.remove('show'), 1600);
+      }
+    }
+
+    function toggleNavigator(force) {
+      const open = typeof force === 'boolean' ? force : !questionNavPanel.classList.contains('open');
+      questionNavPanel.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? 'Close Questions' : 'Questions';
+    }
+
+    function applyFontSize() {
+      questionFontSize = Math.min(24, Math.max(16, questionFontSize));
+      document.documentElement.style.setProperty('--question-font-size', `${questionFontSize}px`);
+      fontLabel.textContent = `${questionFontSize}px`;
+      localStorage.setItem('questionFontSize', questionFontSize);
+    }
+
+    async function init() {
+      try {
+        user = await window.cbtAuth.initAuth();
+        if (!user) { location.href = window.cbtAuth.loginPath(); return; }
+        document.getElementById('done-link').href = window.cbtAuth.portalFor(user);
+        document.getElementById('candidate-name').textContent = user.full_name || user.email;
+        document.getElementById('candidate-avatar').textContent = initials(user.full_name || user.email);
+
+        let courseId;
+        if (examId) {
+          const { data, error } = await window.supabase
+            .from('exams')
+            .select('*, courses(*, departments(name))')
+            .eq('id', examId)
+            .single();
+          if (error) throw error;
+          exam = data;
+          course = data.courses;
+          courseId = data.course_id;
+        } else if (courseIdParam) {
+          const { data, error } = await window.supabase
+            .from('courses')
+            .select('*, departments(name)')
+            .eq('id', courseIdParam)
+            .single();
+          if (error) throw error;
+          course = data;
+          courseId = data.id;
+        } else {
+          throw new Error('No exam was selected.');
+        }
+
+        if (!course) throw new Error('The exam course could not be found.');
+        examTitle.textContent = exam?.title || `${course.code} - ${course.name}`;
+        examCourse.textContent = `${course.code || ''} ${course.name || ''}${course.departments ? ` | ${course.departments.name}` : ''}`;
+        document.getElementById('candidate-exam').textContent = exam?.title || 'Exam in progress';
+
+        let questionQuery = window.supabase
+          .from('questions')
+          .select('*')
+          .eq('course_id', courseId)
+          .order('created_at');
+        if (exam?.total_questions) questionQuery = questionQuery.limit(exam.total_questions);
+
+        const { data: questionData, error: questionError } = await questionQuery;
+        if (questionError) throw questionError;
+        questions = questionData || [];
+        if (!questions.length) throw new Error('No questions are available for this exam.');
+
+        timeLeft = exam?.duration_minutes
+          ? Number(exam.duration_minutes) * 60
+          : Math.max(15, Math.ceil(questions.length / 2)) * 60;
+
+        let existingQuery = window.supabase
+          .from('exam_sessions')
+          .select('*')
+          .eq('student_id', user.id)
+          .eq('status', 'in_progress');
+        existingQuery = examId ? existingQuery.eq('exam_id', examId) : existingQuery.eq('course_id', courseId);
+        const { data: existingRows, error: existingError } = await existingQuery
+          .order('start_time', { ascending: false })
+          .limit(1);
+        if (existingError) throw existingError;
+
+        const existing = existingRows?.[0];
+        if (existing) {
+          sessionId = existing.id;
+          const elapsed = Math.floor((Date.now() - new Date(existing.start_time).getTime()) / 1000);
+          timeLeft = Math.max(0, timeLeft - Math.max(0, elapsed));
+          const { data: answerData } = await window.supabase.from('answers').select('*').eq('exam_session_id', sessionId);
+          (answerData || []).forEach((answer) => { answers[answer.question_id] = answer.selected_answer; });
+        } else {
+          const payload = { course_id: courseId, student_id: user.id, status: 'in_progress' };
+          if (examId) payload.exam_id = examId;
+          const { data: session, error: sessionError } = await window.supabase
+            .from('exam_sessions')
+            .insert([payload])
+            .select()
+            .single();
+          if (sessionError) throw sessionError;
+          sessionId = session.id;
+        }
+
+        applyFontSize();
+        loading.style.display = 'none';
+        wrapper.style.display = 'block';
+        renderQuestion();
+        if (timeLeft <= 0) {
+          await submitExam(true);
+        } else {
+          startTimer();
+        }
+      } catch (error) {
+        console.error('Exam init error', error);
+        loading.classList.remove('card');
+        loading.innerHTML = `<div class="empty-state"><h3>Unable to start the exam</h3><p>${escapeHtml(error.message || 'Check the console for details.')}</p></div>`;
+        window.showToast?.('The exam could not be started.', 'error');
+      }
+    }
+
+    function updateTimerDisplay() {
+      const seconds = Math.max(0, timeLeft);
+      const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const remainder = (seconds % 60).toString().padStart(2, '0');
+      timerEl.textContent = `${minutes}:${remainder}`;
+      timerEl.classList.toggle('warning', seconds <= 600 && seconds > 300);
+      timerEl.classList.toggle('danger', seconds <= 300);
+      timeWarning.hidden = seconds > 300;
+      if (seconds <= 300 && seconds > 60) timeWarning.textContent = '5 minutes remaining. Review your answers before time expires.';
+      if (seconds <= 60 && seconds > 0) timeWarning.textContent = 'Less than one minute remaining. Your exam will submit automatically.';
+      if (seconds <= 0) timeWarning.textContent = 'Time is up. Submitting your exam.';
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderNavigator() {
+      questionNavGrid.innerHTML = questions.map((question, index) => {
+        const answered = Boolean(answers[question.id]);
+        const current = index === currentIndex;
+        const classes = ['question-nav-btn', answered ? 'answered' : '', current ? 'current' : ''].filter(Boolean).join(' ');
+        return `<button type="button" class="${classes}" data-index="${index}" aria-label="Question ${index + 1}${answered ? ', answered' : ', unanswered'}${current ? ', current' : ''}"${current ? ' aria-current="true"' : ''}>${index + 1}</button>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const question = questions[currentIndex];
+      const selected = answers[question.id] || '';
+      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      qCounter.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+
+      const option = (letter, text) => `
+        <label class="option-label ${selected === letter ? 'selected' : ''}">
+          <input type="radio" name="answer" value="${letter}" ${selected === letter ? 'checked' : ''} onchange="window.selectAnswer('${question.id}', '${letter}')">
+          <span class="option-text">${letter}. ${escapeHtml(text)}</span>
+        </label>`;
+
+      questionsContainer.innerHTML = `
+        <div class="question-card">
+          <div class="question-text">${currentIndex + 1}. ${escapeHtml(question.question_text)}</div>
+          <div class="options">
+            ${option('A', question.option_a)}
+            ${option('B', question.option_b)}
+            ${option('C', question.option_c)}
+            ${option('D', question.option_d)}
+          </div>
+        </div>`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === questions.length - 1;
+      submitBtn.style.display = currentIndex === questions.length - 1 ? 'inline-flex' : 'none';
+      renderNavigator();
+    }
+
+    window.changeQuestion = (delta) => {
+      const nextIndex = currentIndex + delta;
+      if (nextIndex < 0 || nextIndex >= questions.length) return;
+      currentIndex = nextIndex;
+      renderQuestion();
+      if (window.innerWidth <= 768) toggleNavigator(false);
+    };
+
+    window.selectAnswer = async (questionId, value) => {
+      answers[questionId] = value;
+      renderQuestion();
+      showSaveState('Saving…');
+      try {
+        const { error } = await window.supabase.from('answers').upsert([{
+          exam_session_id: sessionId,
+          question_id: questionId,
+          selected_answer: value,
+        }], { onConflict: 'exam_session_id,question_id' });
+        if (error) throw error;
+        showSaveState('Saved ✓');
+      } catch (error) {
+        console.error('Answer save error', error);
+        showSaveState('Not saved', true);
+        window.showToast?.('Your answer could not be saved. Check your connection.', 'error');
+      }
+    };
+
+    async function submitExam(auto = false) {
+      if (submitted) return;
+      if (!auto) {
+        const confirmed = await window.confirmDialog({
+          title: 'Submit exam?',
+          message: 'You will not be able to change your answers after submission.',
+          confirmText: 'Submit Exam',
+        });
+        if (!confirmed) return;
+      }
+      submitted = true;
+      clearInterval(timerInterval);
+      const openNavigator = questionNavPanel.classList.contains('open');
+      if (openNavigator) toggleNavigator(false);
+      submitBtn.disabled = true;
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+
+      const score = questions.reduce((total, question) => total + (answers[question.id] === question.correct_answer ? 1 : 0), 0);
+      const total = questions.length;
+      const percent = Math.round((score / total) * 100);
+      const passMark = Number(exam?.pass_mark ?? 50);
+      const passed = percent >= passMark;
+
+      try {
+        const { error } = await window.supabase.from('exam_sessions').update({
+          end_time: new Date().toISOString(),
+          submitted_at: new Date().toISOString(),
+          score,
+          total_questions: total,
+          status: 'submitted',
+        }).eq('id', sessionId);
+        if (error) throw error;
+      } catch (error) {
+        console.error('Submit error', error);
+        window.showToast?.('Your score could not be saved. Please contact an administrator.', 'error', 7000);
+      }
+
+      wrapper.style.display = 'none';
+      done.style.display = 'block';
+      document.getElementById('done-score').textContent = `${score} / ${total} (${percent}%)`;
+      document.getElementById('done-status').innerHTML = passed
+        ? '<span class="badge badge-pass">Passed</span>'
+        : '<span class="badge badge-fail">Not passed</span>';
+      document.getElementById('done-title').textContent = auto ? 'Time Up' : 'Exam Submitted';
+      document.getElementById('done-message').textContent = auto
+        ? 'Time expired and your answers were submitted automatically.'
+        : 'Your answers have been submitted successfully.';
+    }
+
+    prevBtn.addEventListener('click', () => window.changeQuestion(-1));
+    nextBtn.addEventListener('click', () => window.changeQuestion(1));
+    submitBtn.addEventListener('click', () => submitExam(false));
+    document.getElementById('font-down').addEventListener('click', () => { questionFontSize -= 1; applyFontSize(); });
+    document.getElementById('font-up').addEventListener('click', () => { questionFontSize += 1; applyFontSize(); });
+    navToggle.addEventListener('click', () => toggleNavigator());
+    questionNavGrid.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-index]');
+      if (!button) return;
+      currentIndex = Number(button.dataset.index);
+      renderQuestion();
+      if (window.innerWidth <= 768) toggleNavigator(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (wrapper.style.display === 'none' || document.querySelector('.confirm-overlay') || event.ctrlKey || event.altKey || event.metaKey) return;
+      const key = event.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        event.preventDefault();
+        window.selectAnswer(questions[currentIndex].id, key);
+      } else if (key === 'N' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        window.changeQuestion(1);
+      } else if (key === 'P' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        window.changeQuestion(-1);
+      }
+    });
+
+    window.addEventListener('beforeunload', (event) => {
+      if (wrapper.style.display !== 'none' && !submitted) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

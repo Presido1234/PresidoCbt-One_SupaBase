@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | Button Style Guide</title>
+  <meta name="description" content="Live style guide for every PRESIDO-CBT button type, size, and state." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .guide-wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+    .guide-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .guide-nav a.brand { font-size: 1.25rem; font-weight: 700; color: var(--green-900); }
+    .guide-section { margin-top: 44px; }
+    .guide-section > h2 { margin-bottom: 6px; font-size: 1.4rem; letter-spacing: -.02em; }
+    .guide-section > p.lead { margin-bottom: 20px; color: var(--muted); }
+    .guide-sub { margin: 24px 0 12px; font-size: 1rem; color: var(--green-800); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card-demo { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-demo h3 { margin-bottom: 4px; }
+    .card-demo p { margin-bottom: 14px; color: var(--muted); font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: .9rem; vertical-align: top; }
+    th { background: var(--mint); color: var(--green-900); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    code { padding: 1px 6px; background: var(--mint); border-radius: 6px; font-size: .85em; color: var(--green-900); }
+    pre { margin-top: 12px; padding: 16px; background: var(--green-900); color: var(--green-100); border-radius: var(--radius); overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    .exam-demo { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .exam-demo .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+    .q-btn { width: 100%; min-height: 40px; padding: 0; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; color: var(--text); cursor: pointer; }
+    .q-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .q-btn.flagged { background: var(--warning); color: var(--text); border-color: var(--warning); }
+    .q-btn.current { box-shadow: 0 0 0 3px var(--gold); }
+    .opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; background: #fff; border: 2px solid var(--border); border-radius: 12px; font-size: 16px; text-align: left; cursor: pointer; }
+    .opt:hover { border-color: var(--green-700); }
+    .opt.selected { background: var(--green-100); border-color: var(--green-700); }
+    .opt .letter { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); font-weight: 700; font-size: .85rem; }
+    .opt.selected .letter { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+    .toggle { display: inline-flex; align-items: center; gap: 10px; }
+    .switch { position: relative; width: 44px; height: 24px; background: #D1D5DB; border-radius: 999px; border: 0; cursor: pointer; padding: 0; }
+    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: left .15s; }
+    .switch.on { background: var(--green-700); }
+    .switch.on::after { left: 22px; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { border: 0; border-radius: 0; min-height: 38px; background: #fff; color: var(--muted); padding: 8px 14px; }
+    .seg button.active { background: var(--green-700); color: #fff; }
+    .page { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; font-weight: 600; }
+    .page.current { background: var(--green-700); color: #fff; border-color: var(--green-700); }
+    .page { min-height: 38px; }
+    .switch { min-height: 24px; }
+    a.link { color: var(--green-700); text-decoration: underline; padding: 0; }
+    a.link:hover { color: var(--green-900); }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="guide-wrap">
+    <div class="guide-nav">
+      <a class="brand" href="index.html">PRESIDO-CBT</a>
+      <a class="button secondary sm" href="index.html">Back to home</a>
+    </div>
+
+    <h1>Button style guide</h1>
+    <p class="muted">Every PRESIDO-CBT button type, size, and state. Buttons are real <code>&lt;button&gt;</code> elements; icon-only buttons carry <code>aria-label</code>. One primary per section.</p>
+
+    <section class="guide-section">
+      <h2>1. Types (hierarchy)</h2>
+      <div class="row">
+        <button class="button primary">Primary</button>
+        <button class="button secondary">Secondary</button>
+        <button class="button ghost">Tertiary / Ghost</button>
+        <button class="button danger">Danger</button>
+        <button class="button danger-outline">Danger outline</button>
+        <button class="button accent">Accent</button>
+        <button class="button outline">Outline</button>
+        <button class="button success">Success</button>
+        <button class="button icon" aria-label="Edit student">&#9998;</button>
+        <a class="link" href="#">Link</a>
+      </div>
+      <table>
+        <thead><tr><th>Type</th><th>Look</th><th>Use for</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Primary</td><td>Solid green <code>#047857</code>, white text</td><td>The one main action</td><td>Login, Start Exam, Next, Save</td></tr>
+          <tr><td>Secondary</td><td>White, green border + text</td><td>Supporting actions</td><td>Previous, Cancel, Back</td></tr>
+          <tr><td>Tertiary / Ghost</td><td>No border, green text, mint hover</td><td>Low-priority actions</td><td>View details, Clear</td></tr>
+          <tr><td>Danger</td><td>Solid red <code>#DC2626</code>, white text</td><td>Destructive / irreversible</td><td>Submit Exam, Delete, Force Submit</td></tr>
+          <tr><td>Danger outline</td><td>White, red border + text</td><td>Less severe destructive</td><td>Disable student, Reject</td></tr>
+          <tr><td>Accent</td><td>Gold <code>#F5B301</code>, dark text</td><td>Rare highlights</td><td>Featured action</td></tr>
+          <tr><td>Icon-only</td><td>Square, icon only, <code>aria-label</code></td><td>Toolbars, table rows</td><td>Edit, Delete, Bell, Menu</td></tr>
+          <tr><td>Link</td><td>Underlined green text</td><td>Inline navigation</td><td>Forgot password?</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>2. Sizes</h2>
+      <div class="row">
+        <button class="button primary sm">Small 36px</button>
+        <button class="button primary">Medium 44px</button>
+        <button class="button primary lg">Large 52px</button>
+      </div>
+      <p class="guide-sub">Block (full width)</p>
+      <button class="button primary lg block">Login</button>
+      <table>
+        <thead><tr><th>Size</th><th>Height</th><th>Padding</th><th>Font</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Small <code>.sm</code></td><td>36px</td><td>8px 14px</td><td>14px</td><td>Table actions, filters</td></tr>
+          <tr><td>Medium (default)</td><td>44px</td><td>12px 20px</td><td>16px</td><td>Most buttons; meets tap target</td></tr>
+          <tr><td>Large <code>.lg</code></td><td>52px</td><td>14px 28px</td><td>18px</td><td>Login, Start Exam, Submit</td></tr>
+          <tr><td>Block <code>.block</code></td><td>44&ndash;52px</td><td>&mdash;</td><td>&mdash;</td><td>Login card, mobile forms</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>3. States</h2>
+      <p class="lead">Hover/focus/active are live on the buttons above. Disabled, loading, and brief success are shown below.</p>
+      <div class="row">
+        <button class="button primary" disabled>Disabled</button>
+        <button class="button secondary" disabled>Disabled</button>
+        <button class="button danger" disabled>Disabled</button>
+        <button class="button primary is-loading" aria-disabled="true">Saving&hellip;</button>
+        <button class="button primary" id="demo-loading">Try loading</button>
+        <button class="button success">Saved &#10003;</button>
+        <span aria-live="polite" class="muted small">Click "Try loading" to lock + spin, then restore.</span>
+      </div>
+      <table>
+        <thead><tr><th>State</th><th>Appearance</th></tr></thead>
+        <tbody>
+          <tr><td>Default</td><td>Base color</td></tr>
+          <tr><td>Hover</td><td>Darker green <code>#065F46</code>, slight lift (desktop only)</td></tr>
+          <tr><td>Focus</td><td>2px gold outline, 2px offset (keyboard users) &mdash; Tab to any button above</td></tr>
+          <tr><td>Active / pressed</td><td>Darkest green <code>#064E3B</code>, <code>scale(.98)</code></td></tr>
+          <tr><td>Disabled</td><td>Gray <code>#E5E7EB</code> background, <code>#9CA3AF</code> text, not-allowed cursor, no hover</td></tr>
+          <tr><td>Loading</td><td>Spinner, button locked (<code>.is-loading</code>), label like "Saving&hellip;"</td></tr>
+          <tr><td>Success (brief)</td><td>Green check for ~1.5s, then returns ("Saved &#10003;")</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>4. Shape, spacing, icons</h2>
+      <div class="grid-2">
+        <div class="card-demo">
+          <h3>Button groups</h3>
+          <p>12px gap; primary on the right on desktop; stack on mobile, primary on top, full width.</p>
+          <div class="row" style="gap:12px;">
+            <button class="button secondary">Cancel</button>
+            <button class="button primary">Save</button>
+          </div>
+        </div>
+        <div class="card-demo">
+          <h3>Icons</h3>
+          <p>Icon left for actions, right for direction, 8px gap. Icon-only needs <code>aria-label</code> + tooltip.</p>
+          <div class="row">
+            <button class="button secondary">+ Add Student</button>
+            <button class="button primary">Next &rarr;</button>
+            <button class="button icon" aria-label="Edit" title="Edit">&#9998;</button>
+            <button class="button icon danger-outline" aria-label="Delete" title="Delete">&#128465;</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:14px;">8px corner radius; fully round (999px) only for pills/badges; 600 weight; sentence case; verbs ("Add Student", not "OK").</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>5. Exam screen buttons</h2>
+      <div class="exam-demo">
+        <h3 style="margin-bottom:8px;">CSC 301 &middot; Mid-Semester Test</h3>
+        <p class="muted small">Question 3 of 20</p>
+
+        <div style="margin-top:14px;display:grid;gap:10px;">
+          <button class="opt selected"><span class="letter">A</span> Linked list</button>
+          <button class="opt"><span class="letter">B</span> Hash table</button>
+          <button class="opt"><span class="letter">C</span> Binary tree</button>
+          <button class="opt"><span class="letter">D</span> Stack</button>
+        </div>
+
+        <p class="guide-sub">Question navigator</p>
+        <div class="q-grid">
+          <button class="q-btn answered">1</button>
+          <button class="q-btn answered">2</button>
+          <button class="q-btn current">3</button>
+          <button class="q-btn">4</button>
+          <button class="q-btn flagged">5</button>
+          <button class="q-btn answered">6</button>
+          <button class="q-btn">7</button>
+          <button class="q-btn flagged answered">8</button>
+          <button class="q-btn">9</button>
+          <button class="q-btn">10</button>
+        </div>
+
+        <div class="footer-row">
+          <div class="row" style="gap:8px;">
+            <button class="button secondary">&larr; Previous</button>
+            <button class="button ghost">&#9873; Flag</button>
+            <button class="button ghost sm">Clear</button>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button class="button primary">Next &rarr;</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;"><button class="button danger">Submit Exam</button></div>
+        <p class="muted small" style="margin-top:10px;">Submit sits away from Next and always opens a confirmation modal. On the last question, Next becomes <strong>Review &amp; Submit</strong>. Keys A&ndash;D, N, P in tooltips.</p>
+      </div>
+
+      <p class="guide-sub">Submit confirmation modal</p>
+      <div class="card-demo" style="max-width:420px;">
+        <h3>Submit exam?</h3>
+        <p>You have 2 unanswered questions. This cannot be undone.</p>
+        <div class="row" style="gap:12px;justify-content:flex-end;">
+          <button class="button secondary">Go Back</button>
+          <button class="button danger">Yes, Submit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>6. Admin &amp; interaction buttons</h2>
+      <div class="grid-2">
+        <div class="card-demo">
+          <h3>Admin</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <button class="button primary">+ New</button>
+            <button class="button secondary">Import CSV</button>
+            <button class="button secondary">Export</button>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <button class="button secondary">&larr; Back</button>
+            <button class="button primary">Continue &rarr;</button>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <button class="button danger">Publish Exam</button>
+            <button class="button secondary sm">Add Time</button>
+            <button class="button danger-outline sm">Force Submit</button>
+            <button class="button danger-outline sm">Reset Attempt</button>
+          </div>
+          <div class="row">
+            <button class="button primary sm">&#10003; Approve</button>
+            <button class="button ghost sm">Edit</button>
+            <button class="button danger-outline sm">Reject</button>
+            <button class="button secondary sm">Regenerate</button>
+          </div>
+        </div>
+        <div class="card-demo">
+          <h3>Interaction &amp; forms</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <button class="button primary">Send</button>
+            <button class="button primary">Post</button>
+            <button class="button secondary">Reply</button>
+            <button class="button ghost">&#9873; Report</button>
+            <button class="button success sm">&#10003; Mark accepted</button>
+            <button class="button danger-outline sm">Mute user</button>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <label class="toggle"><button class="switch on" role="switch" aria-checked="true" aria-label="Show me on leaderboard" onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))"></button> Show me on leaderboard</label>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <div class="seg" role="group" aria-label="Filter">
+              <button class="active">All</button><button>Unread</button><button>Exams</button>
+            </div>
+          </div>
+          <div class="row">
+            <button class="page">1</button><button class="page current">2</button><button class="page">3</button><button class="page">&hellip;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>7. Special components</h2>
+      <div class="grid-2">
+        <div class="card-demo"><h3>Floating action button</h3><p>Mobile-only 56px round green button, bottom right ("New Ticket", "Ask Question"). Not on the exam screen.</p></div>
+        <div class="card-demo"><h3>Dropdown button</h3><p>Primary/secondary + chevron, opens a menu (admin <strong>+ New</strong>: Student, Exam, Question, Announcement).</p></div>
+        <div class="card-demo"><h3>Confirmation by typing</h3><p>For the most dangerous actions, require typing e.g. <code>DELETE</code> before the danger button enables.</p></div>
+        <div class="card-demo"><h3>Bulk action bar</h3><p>Appears on selection with small secondary buttons and one danger button.</p></div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>8. Accessibility</h2>
+      <ul style="margin:8px 0 0 18px;color:var(--muted);line-height:1.8;">
+        <li>Contrast: white on <code>#047857</code> = 5.5:1; gold uses dark <code>#1F2937</code> text.</li>
+        <li>Real <code>&lt;button&gt;</code>, never clickable <code>&lt;div&gt;</code>.</li>
+        <li>Icon-only: <code>aria-label</code> + tooltip.</li>
+        <li>Visible focus ring on every button; <kbd>Enter</kbd>/<kbd>Space</kbd> operate it.</li>
+        <li>Don't rely on color alone &mdash; danger also has warning icon or clear wording.</li>
+        <li>Disabled explains why (small hint).</li>
+        <li>Respect <code>prefers-reduced-motion</code>.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section">
+      <h2>9. Copy: do &amp; don't</h2>
+      <table>
+        <thead><tr><th>Do</th><th>Don't</th></tr></thead>
+        <tbody>
+          <tr><td>One primary per section</td><td>Several solid green buttons side by side</td></tr>
+          <tr><td>Verbs as labels ("Add Student")</td><td>"OK", "Click here"</td></tr>
+          <tr><td>Keep Submit far from Next</td><td>Put Submit next to Next on the exam screen</td></tr>
+          <tr><td>Confirm destructive actions</td><td>Delete or submit on a single tap</td></tr>
+          <tr><td>Show loading and lock the button</td><td>Let students tap twice on a slow network</td></tr>
+          <tr><td>Same style on every page</td><td>Invent a new button look per page</td></tr>
+          <tr><td>Red only for real danger</td><td>Red for decoration</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>10. CSS &amp; JS</h2>
+      <p class="lead">Styles ship in <code>css/style.css</code>; classes match the site. Loading lock helper:</p>
+      <pre>.button, .btn { /* 8px radius, 44px, 600 16px, focus gold ring */ }
+
+/* async double-click protection */
+async function withLoading(btn, task) {
+  if (btn.classList.contains('is-loading')) return;
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  try { await task(); }
+  finally { btn.classList.remove('is-loading'); btn.disabled = false; }
+}</pre>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('demo-loading').addEventListener('click', function () {
+      var btn = this;
+      if (btn.classList.contains('is-loading')) return;
+      var label = btn.textContent;
+      btn.classList.add('is-loading');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      setTimeout(function () {
+        btn.classList.remove('is-loading');
+        btn.disabled = false;
+        btn.textContent = label;
+      }, 1500);
+    });
+    document.querySelectorAll('.seg').forEach(function (group) {
+      group.addEventListener('click', function (event) {
+        if (event.target.tagName !== 'BUTTON') return;
+        group.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+        event.target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

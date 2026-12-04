@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exams | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">PRESIDO-CBT Exams</a>
+      <div class="nav-actions" id="nav-actions">
+        <a href="student.html" class="button ghost" id="home-link">Portal</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="student.html">Student Portal</a><span>/</span>Exams</nav>
+    <div class="section-header">
+      <div>
+        <h1>Available Exams</h1>
+        <p class="section-note">Select an exam to start a computer-based test.</p>
+      </div>
+    </div>
+    <div id="exams-grid" class="subjects-grid" aria-live="polite">
+      <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>PRESIDO-CBT</h4><p>Focus on the questions. The system handles the rest.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="student.html">Student Portal</a></li><li><a href="exam-list.html">Available Exams</a></li><li><a href="results.html">Results</a></li></ul></div>
+        <div class="footer-col"><h4>Need Help?</h4><ul><li><a href="index.html">Portal Home</a></li><li><a href="#" onclick="window.cbtAuth.logout(); return false;">Logout</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const user = await window.cbtAuth.initAuth();
+      if (!user) { location.href = window.cbtAuth.loginPath(); return; }
+      document.getElementById('home-link').href = window.cbtAuth.portalFor(user);
+
+      try {
+        const { data: exams, error } = await window.supabase
+          .from('exams')
+          .select('*, courses(name, code, departments(name))')
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+
+        const visible = (exams || []).filter((exam) => user.role === 'admin' || exam.status === 'published');
+        const grid = document.getElementById('exams-grid');
+        grid.innerHTML = visible.length ? '' : '<div class="empty-state"><h3>No exams available yet.</h3></div>';
+
+        visible.forEach((exam) => {
+          const card = document.createElement('article');
+          card.className = 'subject-card';
+          card.innerHTML = `
+            <span class="subject-icon">&#128213;</span>
+            <h3>${escapeHtml(exam.title)}</h3>
+            <div class="subject-meta"><span>${exam.total_questions} questions</span><span>${exam.duration_minutes} minutes</span></div>
+            <p class="muted small">${escapeHtml(exam.courses?.code || '')} ${escapeHtml(exam.courses?.name || '')}</p>
+            <p><span class="badge ${exam.status === 'published' ? 'badge-pass' : 'badge-student'}">${escapeHtml(exam.status)}</span></p>
+            <a class="button primary" href="exam.html?exam=${encodeURIComponent(exam.id)}">Open Exam</a>`;
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Exams load error', error);
+        document.getElementById('exams-grid').innerHTML = '<div class="empty-state"><h3>Failed to load exams.</h3><p>Confirm the database schema has been applied.</p></div>';
+        window.showToast?.('Exams could not be loaded.', 'error');
+      }
+    })();
+  </script>
+</body>
+</html>

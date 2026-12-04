@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="student.html" class="nav-brand">PRESIDO-CBT</a>
+      <div class="nav-actions">
+        <a href="student.html" class="button ghost">Portal</a>
+        <a href="notifications.html" class="button ghost">Notifications</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="student.html">Student Portal</a><span>/</span>Support</nav>
+    <div class="section-header">
+      <div>
+        <h1>Support Center</h1>
+        <p class="section-note">Announcements from your administrator and help with exam or account problems.</p>
+      </div>
+    </div>
+
+    <div class="two-column">
+      <section class="card">
+        <div class="card-header"><h2 class="card-title">Announcements</h2></div>
+        <div id="announcements-list" aria-live="polite"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header"><h2 class="card-title">New Support Ticket</h2></div>
+        <form id="support-ticket-form">
+          <div class="form-group">
+            <label for="ticket-category">Category</label>
+            <select id="ticket-category" name="category" required>
+              <option value="exam_issue">Exam issue</option>
+              <option value="result_issue">Result issue</option>
+              <option value="account">Account</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ticket-subject">Subject</label>
+            <input id="ticket-subject" name="subject" maxlength="200" required />
+          </div>
+          <div class="form-group">
+            <label for="ticket-message">Message</label>
+            <textarea id="ticket-message" name="message" rows="5" maxlength="1000" required></textarea>
+          </div>
+          <button type="submit" class="button primary">Submit Ticket</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">My Tickets</h2></div>
+      <div id="my-tickets-list" aria-live="polite"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Support</h4><p>Report exam problems, get help, and read announcements.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="student.html">Portal</a></li><li><a href="notifications.html">Notifications</a></li><li><a href="results.html">My Results</a></li></ul></div>
+        <div class="footer-col"><h4>Account</h4><ul><li><a href="#" onclick="window.cbtAuth.logout(); return false;">Logout</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const user = await window.cbtAuth.initAuth();
+      if (!user) { location.href = window.cbtAuth.loginPath(); }
+    })();
+  </script>
+</body>
+</html>

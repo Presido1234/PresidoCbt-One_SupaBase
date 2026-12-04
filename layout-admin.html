@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | Admin layout starter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout-starter.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="menu-btn" data-toggle-sidebar aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="brand" href="index.html" data-home>PRESIDO-CBT</a>
+      <div class="topbar-search">
+        <input type="search" placeholder="Search students, exams, questions… (Ctrl+K)" aria-label="Global search" data-command-search />
+      </div>
+      <span class="spacer"></span>
+      <div class="menu">
+        <button class="icon-btn" data-toggle-menu aria-expanded="false" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="badge-dot">3</span>
+        </button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-label">Notifications</div>
+          <a href="#">New ticket: exam froze.</a>
+          <a href="#">Content reported by a student.</a>
+          <a href="#">AI batch ready for review.</a>
+          <div class="menu-foot"><a href="notifications.html">View all</a></div>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="button primary sm" data-toggle-menu aria-expanded="false">+ New</button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-label">New</div>
+          <a href="#">Student</a><a href="#">Exam</a><a href="#">Question</a><a href="#">Announcement</a><a href="#">AI Generation</a>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="avatar" data-toggle-menu aria-expanded="false" aria-label="Account menu">AD</button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-head"><strong>Admin</strong><span>admin@university.edu</span></div>
+          <a href="profile.html">Profile</a><a href="#settings">Settings</a><a href="index.html">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <nav>
+        <div class="group-label">Overview</div>
+        <ul class="nav-list">
+          <li><a class="nav-item active" href="dashboard.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span><span class="ni-label">Dashboard</span></a></li>
+        </ul>
+
+        <div class="group-label">People</div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20a6 6 0 0 1 12 0M15 20a5 5 0 0 1 6-4"/></svg></span><span class="ni-label">Students</span></a></li>
+        </ul>
+
+        <div class="group-label">Academics</div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="ni-label">Courses</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="ni-label">Question Bank</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></span><span class="ni-label">AI Generator</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span class="ni-label">Exams</span></a></li>
+        </ul>
+
+        <div class="group-label">Examination</div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span class="ni-label">Live Monitor</span></a></li>
+          <li><a class="nav-item" href="results.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></span><span class="ni-label">Results</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/><path d="M12 7v5l3 3"/></svg></span><span class="ni-label">Analytics</span></a></li>
+        </ul>
+
+        <div class="group-label">Community</div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="ni-label">Announcements</span></a></li>
+          <li><a class="nav-item" href="support.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="ni-label">Tickets</span><span class="badge">3</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="ni-label">Moderation</span></a></li>
+        </ul>
+
+        <div class="group-label">System</div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span><span class="ni-label">Audit Logs</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="ni-label">Settings</span></a></li>
+        </ul>
+
+        <div class="sidebar-foot">
+          <button class="nav-item collapse-btn" data-toggle-sidebar aria-label="Collapse sidebar"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ni-label">Collapse</span></button>
+        </div>
+      </nav>
+    </aside>
+    <div class="drawer-overlay"></div>
+
+    <main class="content">
+      <div class="page-body">
+        <button class="back-btn">← Back to Students</button>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#">Home</a><span class="sep">›</span><a href="#">Students</a><span class="sep">›</span><span>Add Student</span></nav>
+
+        <div class="page-header">
+          <div><h1>Students</h1><p class="muted">Manage enrollment and access.</p></div>
+          <div class="page-actions"><button class="button secondary">Import CSV</button><button class="button primary">+ Add Student</button></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-label">Total students</div><div class="stat-value">1,284</div></div>
+          <div class="stat"><div class="stat-label">Active exams</div><div class="stat-value">6</div></div>
+          <div class="stat"><div class="stat-label">Open tickets</div><div class="stat-value">3</div></div>
+          <div class="stat"><div class="stat-label">Avg. score</div><div class="stat-value">71%</div></div>
+        </div>
+
+        <h2 style="font-size:1.1rem;margin:8px 0 12px;">Wizard stepper</h2>
+        <ol class="stepper">
+          <li class="done"><span class="num">1</span>Basics<span class="line"></span></li>
+          <li class="current"><span class="num">2</span>Settings<span class="line"></span></li>
+          <li><span class="num">3</span>Questions<span class="line"></span></li>
+          <li><span class="num">4</span>Students<span class="line"></span></li>
+          <li><span class="num">5</span>Review</li>
+        </ol>
+
+        <h2 style="font-size:1.1rem;margin:8px 0 12px;">Filter bar + table</h2>
+        <div class="filter-bar">
+          <input class="filter-grow" type="search" placeholder="Search name or matric number" aria-label="Search" />
+          <select aria-label="Course"><option>All courses</option><option>CSC 301</option></select>
+          <select aria-label="Status"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
+          <button class="button secondary sm">Export</button>
+        </div>
+
+        <div class="table-wrap" style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Name</th><th>Matric no.</th><th>Course</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>Israel Student</td><td>PRES001</td><td>CSC 301</td><td>Active</td><td><button class="button ghost sm">Edit</button> <button class="button danger-outline sm">Disable</button></td></tr>
+              <tr><td>Ada Lovelace</td><td>PRES002</td><td>CSC 301</td><td>Active</td><td><button class="button ghost sm">Edit</button> <button class="button danger-outline sm">Disable</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span class="muted small">Showing 1–25 of 1,284</span>
+          <div class="pages"><button class="page" disabled>‹ Prev</button><button class="page current">1</button><button class="page">2</button><button class="page">3</button><span class="muted">…</span><button class="page">52</button><button class="page">Next ›</button></div>
+        </div>
+
+        <div class="page-header" style="margin-top:24px;"><span></span><div class="page-actions"><button class="button secondary">Back</button><button class="button danger">Publish Exam</button></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/layout-starter.js"></script>
+</body>
+</html>

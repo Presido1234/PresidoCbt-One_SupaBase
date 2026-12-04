@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | Spacing, Border & Sizing Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/spacing-tokens.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-8); }
+    h1 { font-size: 28px; letter-spacing: -.02em; }
+    h2 { font-size: 20px; margin: 36px 0 12px; letter-spacing: -.01em; }
+    h3 { font-size: 16px; margin: 20px 0 8px; }
+    p.lead { color: var(--muted); margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--surface); border: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid #EEF3F0; text-align: left; font-size: .88rem; vertical-align: top; }
+    th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--green-800); }
+    tr:last-child td { border-bottom: 0; }
+    code { background: var(--mint); padding: 1px 6px; border-radius: 6px; font-size: .85em; color: var(--green-900); }
+    .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: var(--border); vertical-align: middle; margin-right: 8px; }
+    .scale-row { display: flex; align-items: center; gap: 14px; padding: 6px 0; }
+    .scale-bar { height: 14px; background: var(--green-700); border-radius: 3px; }
+    .radius-box { display: inline-block; width: 56px; height: 56px; background: var(--mint); border: 1px solid var(--green-700); }
+    .shadow-box { display: inline-block; width: 72px; height: 48px; background: #fff; border-radius: var(--radius-lg); margin-right: 18px; }
+    .button { min-height: 44px; padding: 12px 20px; border-radius: var(--radius-md); border: 2px solid transparent; font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .button.primary { background: var(--green-700); color: #fff; }
+    .button.secondary { background: #fff; border-color: var(--green-700); color: var(--green-700); }
+    .button.sm { min-height: 36px; padding: 8px 14px; font-size: 14px; }
+    .button.lg { min-height: 52px; padding: 14px 28px; font-size: 18px; }
+    .demo-drop { position: relative; }
+    .demo-drop .menu-panel { position: static; display: block; margin-top: 6px; padding: 8px; border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); background: #fff; max-width: 240px; }
+    .demo-drop .menu-panel a { display: block; padding: 8px 12px; border-radius: var(--radius-md); color: var(--text); text-decoration: none; min-height: 40px; line-height: 24px; }
+    .demo-drop .menu-panel a:hover { background: var(--mint); }
+    .demo-tooltip { padding: 6px 10px; background: var(--green-900); color: #fff; border-radius: var(--radius-sm); font-size: 12px; display: inline-block; }
+    .zrow { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEF3F0; font-size: .88rem; }
+    ol.rules { margin: 10px 0 0 18px; line-height: 1.8; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Spacing, border, size &amp; styling</h1>
+    <p class="lead">Standalone tokens in <code>css/spacing-tokens.css</code>. Only use the spacing scale; round anything off-grid to the nearest token. No emojis; real <code>&lt;button&gt;</code>s; 44px minimum tap targets; 8px between neighboring targets; 16px minimum screen-edge spacing; 70ch max reading width.</p>
+
+    <h2>1. Global tokens</h2>
+
+    <h3>Spacing scale (8px grid)</h3>
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--space-1</code></td><td>4px</td><td>Icon-to-text gap, tight badges</td></tr>
+        <tr><td><code>--space-2</code></td><td>8px</td><td>Label→input, small gaps</td></tr>
+        <tr><td><code>--space-3</code></td><td>12px</td><td>Button groups, list gaps</td></tr>
+        <tr><td><code>--space-4</code></td><td>16px</td><td>Card padding (mobile), input padding</td></tr>
+        <tr><td><code>--space-5</code></td><td>24px</td><td>Card padding (desktop), grid gaps</td></tr>
+        <tr><td><code>--space-6</code></td><td>32px</td><td>Section spacing</td></tr>
+        <tr><td><code>--space-7</code></td><td>48px</td><td>Large page sections</td></tr>
+        <tr><td><code>--space-8</code></td><td>64px</td><td>Hero / login spacing</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px;">
+      <div class="scale-row"><code>4</code><span class="scale-bar" style="width:4px;"></span></div>
+      <div class="scale-row"><code>8</code><span class="scale-bar" style="width:8px;"></span></div>
+      <div class="scale-row"><code>12</code><span class="scale-bar" style="width:12px;"></span></div>
+      <div class="scale-row"><code>16</code><span class="scale-bar" style="width:16px;"></span></div>
+      <div class="scale-row"><code>24</code><span class="scale-bar" style="width:24px;"></span></div>
+      <div class="scale-row"><code>32</code><span class="scale-bar" style="width:32px;"></span></div>
+      <div class="scale-row"><code>48</code><span class="scale-bar" style="width:48px;"></span></div>
+      <div class="scale-row"><code>64</code><span class="scale-bar" style="width:64px;"></span></div>
+    </div>
+
+    <h3>Radius, borders, shadows</h3>
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--radius-sm</code></td><td>6px</td><td>Badges, small chips</td></tr>
+        <tr><td><code>--radius-md</code></td><td>8px</td><td>Buttons, inputs</td></tr>
+        <tr><td><code>--radius-lg</code></td><td>12px</td><td>Cards, modals, option cards</td></tr>
+        <tr><td><code>--radius-xl</code></td><td>16px</td><td>Hero banners, login card</td></tr>
+        <tr><td><code>--radius-full</code></td><td>999px</td><td>Pills, avatars</td></tr>
+        <tr><td><code>--border</code></td><td>1px solid #DDE7E1</td><td>Default border</td></tr>
+        <tr><td><code>--border-strong</code></td><td>2px solid</td><td>Selected option, focused input, outline buttons</td></tr>
+        <tr><td><code>--shadow-sm</code></td><td>0 1px 3px rgba(6,78,59,.08)</td><td>Cards at rest</td></tr>
+        <tr><td><code>--shadow-md</code></td><td>0 4px 12px rgba(6,78,59,.10)</td><td>Hover cards, dropdowns</td></tr>
+        <tr><td><code>--shadow-lg</code></td><td>0 12px 32px rgba(6,78,59,.18)</td><td>Modals, login card</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:16px;">
+      <span class="radius-box" style="border-radius:6px;"></span>
+      <span class="radius-box" style="border-radius:8px;"></span>
+      <span class="radius-box" style="border-radius:12px;"></span>
+      <span class="radius-box" style="border-radius:16px;"></span>
+      <span class="radius-box" style="border-radius:999px;"></span>
+    </div>
+    <div style="margin-top:16px;">
+      <span class="shadow-box" style="box-shadow:var(--shadow-sm);"></span>
+      <span class="shadow-box" style="box-shadow:var(--shadow-md);"></span>
+      <span class="shadow-box" style="box-shadow:var(--shadow-lg);"></span>
+    </div>
+
+    <h3>Layout dimensions</h3>
+    <table>
+      <tbody>
+        <tr><td>Top bar height</td><td>64px (56px mobile)</td></tr>
+        <tr><td>Sidebar width</td><td>260px expanded, 72px collapsed</td></tr>
+        <tr><td>Mobile bottom tab bar</td><td>64px + safe area</td></tr>
+        <tr><td>Content max-width</td><td>1200px (1440px admin tables)</td></tr>
+        <tr><td>Page padding</td><td>24px desktop, 16px mobile</td></tr>
+        <tr><td>Grid gap</td><td>24px desktop, 16px mobile</td></tr>
+        <tr><td>Avatar sizes</td><td>32px table, 40px top bar, 96px profile</td></tr>
+        <tr><td>Icon sizes</td><td>16px inline, 20px nav/buttons, 24px stat cards</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Breakpoints</h3>
+    <p>Mobile &lt; 640px · tablet 640–1023px · desktop 1024–1279px · wide ≥ 1280px.</p>
+
+    <h3>Z-index layers</h3>
+    <div style="margin-top:8px;">
+      <div class="zrow"><span>Content</span><code>--z-content: 1</code></div>
+      <div class="zrow"><span>Sticky headers</span><code>--z-sticky: 30</code></div>
+      <div class="zrow"><span>Sidebar</span><code>--z-sidebar: 40</code></div>
+      <div class="zrow"><span>Top bar</span><code>--z-topbar: 50</code></div>
+      <div class="zrow"><span>Dropdowns</span><code>--z-dropdown: 60</code></div>
+      <div class="zrow"><span>Modals</span><code>--z-modal: 100</code></div>
+      <div class="zrow"><span>Toasts</span><code>--z-toast: 200</code></div>
+    </div>
+
+    <h2>2. Component spacing (reused on every page)</h2>
+    <table>
+      <thead><tr><th>Component</th><th>Padding</th><th>Margin / gap</th><th>Border / radius</th><th>Other</th></tr></thead>
+      <tbody>
+        <tr><td>Card</td><td>24px (16px mobile)</td><td>24px between cards</td><td>1px, 12px, shadow-sm</td><td>White</td></tr>
+        <tr><td>Card header</td><td>0 0 16px</td><td>Bottom border 1px</td><td>—</td><td>Title 20px/600</td></tr>
+        <tr><td>Stat card</td><td>20px</td><td>16px grid gap</td><td>1px, 12px</td><td>Icon 48px mint circle; number 28px/700; label 14px muted</td></tr>
+        <tr><td>Input</td><td>12px 16px</td><td>8px below label; 20px between fields</td><td>1px, 8px</td><td>Height 44px; focus 2px green + mint glow</td></tr>
+        <tr><td>Label</td><td>—</td><td>8px bottom</td><td>—</td><td>14px/600</td></tr>
+        <tr><td>Helper/error</td><td>—</td><td>4px top</td><td>—</td><td>13px</td></tr>
+        <tr><td>Button</td><td>12px 20px</td><td>12px between</td><td>2px, 8px</td><td>Height 44px</td></tr>
+        <tr><td>Table cell</td><td>12px 16px</td><td>—</td><td>1px bottom</td><td>Row 52px; header 44px</td></tr>
+        <tr><td>Table wrapper</td><td>0</td><td>16px bottom</td><td>1px, 12px, scroll-x</td><td>Sticky header</td></tr>
+        <tr><td>Badge</td><td>4px 10px</td><td>8px between</td><td>999px</td><td>12px/600</td></tr>
+        <tr><td>Modal</td><td>24px</td><td>Centered</td><td>16px, shadow-lg</td><td>480px / 640px / 92%</td></tr>
+        <tr><td>Dropdown</td><td>8px</td><td>4px from trigger</td><td>1px, 12px, shadow-md</td><td>Item 40px; item padding 8px 12px</td></tr>
+        <tr><td>Toast</td><td>12px 16px</td><td>12px stacked</td><td>8px + 4px left bar</td><td>360px; top right; 16px edges</td></tr>
+        <tr><td>Tabs</td><td>12px 16px each</td><td>0 gap</td><td>2px active underline</td><td>Row 1px bottom border</td></tr>
+        <tr><td>Tooltip</td><td>6px 10px</td><td>6px from element</td><td>6px</td><td>12px text</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Card</h3>
+    <div class="card" style="max-width:360px;"><div class="card-header"><h3 class="card-title">Card title</h3></div><p class="muted">Padding 24px, 1px border, 12px radius, shadow-sm.</p></div>
+
+    <h3>Inputs</h3>
+    <div class="field" style="max-width:360px;"><label>Email</label><input class="input" placeholder="presido@gmail.com" /><span class="helper">8px below label; focus 2px green + mint glow.</span></div>
+    <div class="field" style="max-width:360px;"><label>Password</label><input class="input" type="password" /><span class="error">13px error, 4px top.</span></div>
+
+    <h3>Buttons</h3>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+      <button class="button secondary">Cancel</button><button class="button primary">Save</button>
+      <button class="button primary sm">Small 36</button><button class="button primary">Medium 44</button><button class="button primary lg">Large 52</button>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:8px;">12px between buttons; 12px 20px padding; 2px border; 8px radius. Full button system on <a href="style-guide.html">style-guide.html</a>.</p>
+
+    <h3>Table</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th class="check-col"><input type="checkbox" aria-label="Select all" /></th><th>Name</th><th>Course</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" aria-label="Select row" /></td><td>Israel Student</td><td>CSC 301</td><td><span class="badge badge-green">Active</span></td></tr>
+          <tr><td><input type="checkbox" aria-label="Select row" /></td><td>Ada Lovelace</td><td>CSC 301</td><td><span class="badge badge-amber">Pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tabs, badges, tooltip</h3>
+    <div class="tablist" style="max-width:420px;margin-bottom:14px;"><button class="tab active">Overview</button><button class="tab">Statistics</button><button class="tab">History</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="badge badge-green">Active</span><span class="badge badge-amber">Pending</span><span class="badge badge-red">Reported</span><span class="demo-tooltip">Tooltip 6px 10px</span>
+    </div>
+
+    <h3>Dropdown</h3>
+    <div class="demo-drop"><button class="button secondary sm">+ New</button><div class="menu-panel"><a href="#">Student</a><a href="#">Exam</a><a href="#">Question</a></div></div>
+
+    <h3>Bulk action bar &amp; empty state</h3>
+    <div class="bulk-bar"><span>3 selected</span><button class="button secondary sm">Disable</button><button class="button secondary sm">Export</button></div>
+    <div class="empty-state" style="background:var(--surface);border:var(--border);border-radius:var(--radius-lg);"><p>Nothing here yet.</p></div>
+
+    <h3>Toast</h3>
+    <div class="toast" style="margin-top:10px;">Account created. You can now log in.</div>
+
+    <h2>3. Per-page structure</h2>
+    <p class="lead">Condensed from your spec. Every value uses the tokens above.</p>
+
+    <h3>3.1 Login</h3>
+    <table><tbody>
+      <tr><td>Layout</td><td>50/50 two-column desktop; left panel hidden &lt; 1024px</td></tr>
+      <tr><td>Card</td><td>Max-width 420px, padding 40px (24px mobile), radius 16px, shadow-lg, 1px border</td></tr>
+      <tr><td>Title / subtitle</td><td>28px/700 + 8px; 16px muted + 32px</td></tr>
+      <tr><td>Fields</td><td>20px vertical gap; input height 48px</td></tr>
+      <tr><td>Button</td><td>Block, 52px, 24px top margin</td></tr>
+    </tbody></table>
+
+    <h3>3.2 Student dashboard</h3>
+    <table><tbody>
+      <tr><td>Page padding</td><td>24px (16px mobile); sections 32px</td></tr>
+      <tr><td>Welcome banner</td><td>Padding 32px, mint, 16px radius, 24px bottom; greeting 24px/700</td></tr>
+      <tr><td>Stat cards</td><td>3 / 2 / 1 columns, 16px gap, 24px bottom</td></tr>
+      <tr><td>Exam cards</td><td>3 / 2 / 1, 24px gap; padding 20px; title 18px/600; status top-right; block button +16px</td></tr>
+    </tbody></table>
+
+    <h3>3.3 Exam instructions</h3>
+    <table><tbody>
+      <tr><td>Container</td><td>Max-width 800px, margin 32px auto</td></tr>
+      <tr><td>Header strip</td><td>Green, padding 24px 32px, white 24px/700</td></tr>
+      <tr><td>Info grid</td><td>3 columns (1 mobile), 16px gap, padding 16px, mint, 12px radius</td></tr>
+      <tr><td>Rules</td><td>24px top, 12px gap, 16px, icon 20px</td></tr>
+      <tr><td>Checkbox</td><td>24px top, 20px box, 12px gap; buttons 32px top</td></tr>
+    </tbody></table>
+
+    <h3>3.4 Exam interface</h3>
+    <table><tbody>
+      <tr><td>Header</td><td>Sticky 64px (56px mobile), padding 0 24px, dark green</td></tr>
+      <tr><td>Timer</td><td>20px/700 tabular, padding 8px 16px, 8px radius, 15% white pill</td></tr>
+      <tr><td>Progress</td><td>4px under header, green on mint</td></tr>
+      <tr><td>Body</td><td>flex + 300px navigator; 24px gap; 24px padding; 1 column mobile</td></tr>
+      <tr><td>Question card</td><td>Padding 32px (20px mobile); min-height 320px; text 18px/500, 1.6, 70ch, +24px</td></tr>
+      <tr><td>Options</td><td>Full width; padding 16px 20px; 12px radius; 2px border; 12px gap; min 56px; 32px letter circle; selected mint + 2px green</td></tr>
+      <tr><td>Navigator</td><td>Padding 20px; sticky top 88px; 5-col; 8px gap; 40px squares; legend 16px; submit +20px</td></tr>
+      <tr><td>Footer</td><td>Sticky bottom 72px (64px mobile + safe area); padding 0 24px; top border; 12px gap</td></tr>
+      <tr><td>Mobile pill / sheet</td><td>44px pill bottom-right; bottom sheet padding 20px, 16px 16px 0 0, 70vh, 5-col</td></tr>
+    </tbody></table>
+
+    <h3>3.5 Submit modal</h3>
+    <table><tbody><tr><td>Overlay rgba(6,78,59,.55); modal 480px/92% padding 32px radius 16px shadow-lg; icon 56px; title 22px/700; summary rows 12px + 1px; buttons +24px 12px two-up</td></tr></tbody></table>
+
+    <h3>3.6 Result page</h3>
+    <table><tbody>
+      <tr><td>Container 720px; card padding 40px (24px); score circle 160px + 12px ring; score 40px/700</td></tr>
+      <tr><td>Summary 4-col (2 mobile); 16px; padding 16px; 32px top; review +32px; correct green 4px left bar; wrong red 4px left bar</td></tr>
+    </tbody></table>
+
+    <h3>3.7 My results</h3>
+    <table><tbody><tr><td>Header + filters; filter padding 16px 12px 40px-inputs; chart card 24px height 280px; table 12px 16px + pagination +16px</td></tr></tbody></table>
+
+    <h3>3.8 Profile</h3>
+    <table><tbody>
+      <tr><td>Banner 160px green; header overlaps -48px; avatar 96px 4px white; name 24px/700; tabs 12px 20px; stats 4→2; charts 2-col 24px height 280; radar 320; badges 4→2; timeline 2px line 12px dots</td></tr>
+    </tbody></table>
+
+    <h3>3.9 Community</h3>
+    <table><tbody>
+      <tr><td>Forum row padding 16px 20px; thread 16px/600; meta 13px; accepted 4px green bar + mint; composer min-height 120px</td></tr>
+      <tr><td>Leaderboard podium 3-col 16px; first +24px; avatar 64px; medal 3px top; row 56px; own row mint pinned</td></tr>
+      <tr><td>Support 2-col 360px+flex 24px; bubble 12px 16px max-75%; own green tint; reply sticky +16px top border</td></tr>
+    </tbody></table>
+
+    <h3>3.10 Admin dashboard</h3>
+    <table><tbody><tr><td>Header 28px/700 +24px; stats 4→2→1 24px padding 20px; charts 2-col 2fr/1fr 300px; activity 32px avatar; section 24px</td></tr></tbody></table>
+
+    <h3>3.11 Admin list pages</h3>
+    <table><tbody>
+      <tr><td>Filter padding 16px 12px 40px +16px bottom; bulk bar 52px dark green +12px; header 44px row 52px 12px 16px zebra hover; row actions 36px; pagination +16px 36px; empty padding 64px</td></tr>
+    </tbody></table>
+
+    <h3>3.12 Admin forms</h3>
+    <table><tbody><tr><td>Card max-width 800px (1000px wizard) padding 32px; heading 18px/600 +24px + border; 2-col 20px/24px → 1; textarea 120px; sticky footer +16px top border; stepper 36px + 2px line +32px</td></tr></tbody></table>
+
+    <h3>3.13 AI generator &amp; review</h3>
+    <table><tbody><tr><td>720px card 32px; segmented 44px; dropzone 160px dashed 12px +24px; settings 3-col 16px; skeleton 120px shimmer; review 20px +4px left bar; options 2×2 12px +correct; explanation +12px mint 8px; toolbar 56px sticky +16px shadow; actions +16px 8px</td></tr></tbody></table>
+
+    <h3>3.14 Live monitor</h3>
+    <table><tbody><tr><td>Summary 4 +16px +24px; row 56px +12px16; 8px progress; amber tint +4px; broadcast +16px 12px 44px; auto-refresh 13px top-right</td></tr></tbody></table>
+
+    <h3>3.15 Reports &amp; analytics</h3>
+    <table><tbody><tr><td>Summary 4 16px 20px; charts 2-col 24px 300px; standard table; difficulty bar 120px×8px; flagged amber; print hides chrome, 20mm, 12px black</td></tr></tbody></table>
+
+    <h3>3.16 Announcements, tickets, moderation</h3>
+    <table><tbody><tr><td>Composer 800px 32px 44px 200px; pinned gold 4px; ticket inbox 380px+flex 24px; status badge; priority 10px dot; moderation 20px + gray preview 12px 8px</td></tr></tbody></table>
+
+    <h3>3.17 Audit logs &amp; settings</h3>
+    <table><tbody><tr><td>Dense logs 44px +8px16 14px mono; settings 220px sub-nav +32px → stacked; section 24px +24px; row +16px0 border; toggle 44×24 thumb 20 green; danger zone red border +32px</td></tr></tbody></table>
+
+    <h3>3.18 Error &amp; status pages</h3>
+    <table><tbody><tr><td>100vh centered +24px; illustration 280px +32px; code 64px/800 green; title 24px/700; message 16px muted 440px +12px; buttons +32px 12px</td></tr></tbody></table>
+
+    <h2>4. Responsive adjustments</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Desktop</th><th>Tablet</th><th>Mobile</th></tr></thead>
+      <tbody>
+        <tr><td>Page padding</td><td>24px</td><td>20px</td><td>16px</td></tr>
+        <tr><td>Card padding</td><td>24px</td><td>20px</td><td>16px</td></tr>
+        <tr><td>Grid gap</td><td>24px</td><td>20px</td><td>16px</td></tr>
+        <tr><td>Stat grid</td><td>4</td><td>2</td><td>1 or 2</td></tr>
+        <tr><td>Table</td><td>Full</td><td>Scrolls</td><td>Stacked or scroll-x</td></tr>
+        <tr><td>Modal width</td><td>480–640px</td><td>480px</td><td>92%</td></tr>
+        <tr><td>Headings</td><td>28 / 20 / 16</td><td>26 / 20 / 16</td><td>24 / 18 / 16</td></tr>
+        <tr><td>Form columns</td><td>2</td><td>2</td><td>1</td></tr>
+        <tr><td>Sidebar</td><td>260px</td><td>72px icons</td><td>Drawer</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Rules</h2>
+    <ol class="rules">
+      <li>Only use spacing tokens; no random 13px / 27px.</li>
+      <li>Space inside &lt; space outside: card padding (24px) &lt; section spacing (32px).</li>
+      <li>Related items sit closer: label→input 8px, field→field 20px.</li>
+      <li>One border style: 1px light at rest, 2px green for selected/focused.</li>
+      <li>Radius by size: small 6–8px, cards 12px, modals/banners 16px.</li>
+      <li>Shadows only for elevation: cards sm, dropdowns md, modals lg.</li>
+      <li>Never let content touch screen edge; ≥16px on mobile.</li>
+      <li>Tap targets ≥44px, ≥8px apart.</li>
+      <li>Max text width 70ch.</li>
+      <li>Test at 360px, 768px, 1280px.</li>
+    </ol>
+  </main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="student.html" class="nav-brand">PRESIDO-CBT</a>
+      <div class="nav-actions">
+        <a href="feed.html" class="button ghost">Feed</a>
+        <a href="student.html" class="button ghost">Portal</a>
+        <a href="support.html" class="button ghost">Support</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="profile-main">
+    <section class="card profile-card">
+      <div class="profile-header">
+        <span id="profile-avatar"></span>
+        <div>
+          <h1 id="profile-name">User</h1>
+          <div id="profile-friend-actions" class="profile-friend-actions"></div>
+        </div>
+      </div>
+
+      <div id="profile-edit" class="profile-edit" hidden>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="avatar-input">Profile picture</label>
+            <input id="avatar-input" type="file" accept="image/*" />
+          </div>
+          <div class="form-group profile-edit-actions">
+            <button type="button" class="button ghost" id="remove-avatar-btn">Remove picture</button>
+          </div>
+        </div>
+        <form id="profile-name-form" class="form-row">
+          <div class="form-group"><label for="profile-name-input">Display name</label><input id="profile-name-input" required maxlength="100" /></div>
+          <button type="submit" class="button primary">Save</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="friends-section">
+      <div class="card-header"><h2 class="card-title">Friends</h2></div>
+      <div id="friends-list"><p class="muted">Loading…</p></div>
+    </section>
+
+    <div id="own-friend-management" hidden>
+      <div class="two-column">
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Add Friend</h2></div>
+          <form id="friend-search-form" class="form-row">
+            <div class="form-group"><input id="friend-search-input" placeholder="Search by name…" required /></div>
+            <button type="submit" class="button primary">Search</button>
+          </form>
+          <div id="friend-search-results" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Friend Requests</h2></div>
+          <h3>Incoming</h3>
+          <div id="incoming-requests"><p class="muted">Loading…</p></div>
+          <h3>Sent</h3>
+          <div id="outgoing-requests"><p class="muted">Loading…</p></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">Posts</h2><a href="feed.html" class="button secondary">Feed</a></div>
+      <div id="profile-posts" aria-live="polite"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/social.js"></script>
+</body>
+</html>

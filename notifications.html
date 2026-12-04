@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="student.html" class="nav-brand">PRESIDO-CBT</a>
+      <div class="nav-actions">
+        <a href="student.html" class="button ghost">Portal</a>
+        <a href="support.html" class="button ghost">Support</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="student.html">Student Portal</a><span>/</span>Notifications</nav>
+    <div class="section-header">
+      <div>
+        <h1>Notifications</h1>
+        <p class="section-note">Exam reminders, results, announcements, and support updates.</p>
+      </div>
+      <button type="button" class="button secondary" onclick="window.cbtInteractions?.markAllRead()">Mark all as read</button>
+    </div>
+
+    <section class="card">
+      <div id="notifications-page-list" aria-live="polite"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Notifications</h4><p>Stay updated on exams, results, and support.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="student.html">Portal</a></li><li><a href="support.html">Support</a></li></ul></div>
+        <div class="footer-col"><h4>Account</h4><ul><li><a href="#" onclick="window.cbtAuth.logout(); return false;">Logout</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const user = await window.cbtAuth.initAuth();
+      if (!user) { location.href = window.cbtAuth.loginPath(); }
+    })();
+  </script>
+</body>
+</html>

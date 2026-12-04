@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | PRESIDO-CBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="nav-brand">PRESIDO-CBT Admin</a>
+      <div class="nav-actions">
+        <a href="index.html" class="button ghost">View Site</a>
+        <a href="results.html" class="button ghost">Results</a>
+        <a href="feed.html" class="button ghost">Feed</a>
+        <a href="chat.html" class="button ghost">Messages</a>
+        <a href="profile.html" class="button ghost">Profile</a>
+        <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Admin Dashboard</nav>
+    <div class="section-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="section-note" id="admin-welcome">Manage users, courses, exams, sessions, settings, and activity logs.</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-users">-</div><div class="stat-label">Users</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-courses">-</div><div class="stat-label">Courses</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.1 9a3 3 0 1 1 4.2 2.7c-.8.4-1.3 1.1-1.3 2V14"/><circle cx="12" cy="18" r=".5" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-questions">-</div><div class="stat-label">Questions</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-exams">-</div><div class="stat-label">Exams</div></div>
+      </div>
+      <div class="stat-card with-icon">
+        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="stat-content"><div class="stat-value" id="stat-sessions">-</div><div class="stat-label">Sessions</div></div>
+      </div>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+      <button class="admin-tab active" data-panel="courses" role="tab">Courses &amp; Questions</button>
+      <button class="admin-tab" data-panel="exams" role="tab">Exams</button>
+      <button class="admin-tab" data-panel="users" role="tab">Users</button>
+      <button class="admin-tab" data-panel="sessions" role="tab">Sessions</button>
+      <button class="admin-tab" data-panel="settings" role="tab">Settings</button>
+      <button class="admin-tab" data-panel="community" role="tab">Community</button>
+      <button class="admin-tab" data-panel="logs" role="tab">Activity Logs</button>
+    </div>
+
+    <section class="admin-panel active" id="panel-courses">
+      <div class="two-column">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Create Course</h2></div>
+          <form id="course-form">
+            <div class="form-row">
+              <div class="form-group"><label for="course-code">Course code</label><input id="course-code" placeholder="CSC101" required /></div>
+              <div class="form-group"><label for="course-name">Course name</label><input id="course-name" placeholder="Introduction to Computing" required /></div>
+            </div>
+            <div class="form-group"><label for="course-topic">Topic</label><input id="course-topic" placeholder="Computer fundamentals" required /></div>
+            <button type="submit" class="button primary">Create Course</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Add Question</h2></div>
+          <form id="question-form">
+            <div class="form-group"><label for="question-course">Course</label><select id="question-course" required></select></div>
+            <div class="form-group"><label for="question-text">Question</label><textarea id="question-text" rows="2" required></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label for="option-a">Option A</label><input id="option-a" required /></div>
+              <div class="form-group"><label for="option-b">Option B</label><input id="option-b" required /></div>
+              <div class="form-group"><label for="option-c">Option C</label><input id="option-c" required /></div>
+              <div class="form-group"><label for="option-d">Option D</label><input id="option-d" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="correct-answer">Correct answer</label><select id="correct-answer"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+            </div>
+            <button type="submit" class="button primary">Add Question</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card ai-generator-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">AI Question Generator</h2>
+            <p class="section-note">Draft questions from a topic, pasted text, or a document. Every draft goes to the review queue first; students only see questions you approve.</p>
+          </div>
+          <span class="badge badge-admin">Puter AI</span>
+        </div>
+        <form id="ai-question-form">
+          <div class="form-row">
+            <div class="form-group"><label for="ai-course">Course</label><select id="ai-course" required></select></div>
+            <div class="form-group">
+              <label for="ai-method">Generation method</label>
+              <select id="ai-method">
+                <option value="topic" selected>Topic-based</option>
+                <option value="paste">Paste source text</option>
+                <option value="document">Upload document</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="ai-topic-group">
+            <label for="ai-topic">Topic or focus</label>
+            <input id="ai-topic" placeholder="e.g. Data structures and algorithms" />
+          </div>
+
+          <div class="form-group" id="ai-paste-group" hidden>
+            <label for="ai-source-text">Source text</label>
+            <textarea id="ai-source-text" rows="6" placeholder="Paste lecture notes, a textbook extract, or a topic summary. Questions will be based only on this text."></textarea>
+            <span class="small muted">Long text is trimmed to the first 15,000 characters.</span>
+          </div>
+
+          <div class="form-group" id="ai-document-group" hidden>
+            <label for="ai-source-file">Source document(s)</label>
+            <input id="ai-source-file" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,.markdown,.csv,.tsv,.html,.htm,.xml,.json,.jsonl,.rtf,.log,.srt,.vtt" />
+            <span class="small muted" id="ai-file-status">Select one or more files (PDF, DOCX, PPTX, TXT, MD, CSV, HTML, XML, JSON, RTF, etc.). Text is extracted in your browser; files are not uploaded. Max 50 MB per file.</span>
+          </div>
+
+          <div class="form-group" id="ai-extracted-preview-group" hidden>
+            <label for="ai-extracted-text">Extracted text (review or edit before generating)</label>
+            <textarea id="ai-extracted-text" rows="8" spellcheck="false"></textarea>
+            <span class="small muted" id="ai-extracted-count">0 / 500000 characters</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label for="ai-count">Questions (5-100)</label><input id="ai-count" type="number" min="5" max="100" value="10" required /></div>
+            <div class="form-group"><label for="ai-difficulty">Difficulty</label><select id="ai-difficulty"><option value="mixed" selected>Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+          </div>
+          <div class="ai-generator-actions">
+            <button type="submit" class="button primary" id="ai-generate-button">Generate Draft Questions</button>
+            <span class="small muted" id="ai-generator-status" role="status" aria-live="polite">Sign in to Puter when prompted. Drafts are saved for review, not published.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="card ai-review-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">AI Review Queue</h2>
+            <p class="section-note" id="ai-review-note">Loading pending drafts...</p>
+          </div>
+          <button class="button secondary" type="button" onclick="window.cbtAi?.refreshReviews()">Refresh</button>
+        </div>
+        <div class="ai-review-toolbar" id="ai-review-toolbar" hidden>
+          <label class="ai-select-all"><input type="checkbox" id="ai-select-all" /> Select all</label>
+          <div class="ai-review-actions">
+            <button class="button primary" type="button" id="ai-approve-selected">Approve selected</button>
+            <button class="button danger" type="button" id="ai-reject-selected">Reject selected</button>
+          </div>
+        </div>
+        <div id="ai-review-list" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">All Courses</h2><button class="button secondary" onclick="loadCourses()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th><th>Topic</th><th>Questions</th><th>Actions</th></tr></thead>
+            <tbody id="course-table-body"><tr><td colspan="5"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-exams">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Create Exam</h2></div>
+        <form id="exam-form">
+          <div class="form-row">
+            <div class="form-group"><label for="exam-title-input">Exam title</label><input id="exam-title-input" placeholder="Mid-semester Test" required /></div>
+            <div class="form-group"><label for="exam-course">Course</label><select id="exam-course" required></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="exam-total">Number of questions</label><input id="exam-total" type="number" min="1" value="10" required /></div>
+            <div class="form-group"><label for="exam-duration">Duration (minutes)</label><input id="exam-duration" type="number" min="1" value="30" required /></div>
+            <div class="form-group"><label for="exam-pass">Pass mark (%)</label><input id="exam-pass" type="number" min="0" max="100" value="50" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="exam-start">Starts (optional)</label><input id="exam-start" type="datetime-local" /></div>
+            <div class="form-group"><label for="exam-end">Ends (optional)</label><input id="exam-end" type="datetime-local" /></div>
+          </div>
+          <div class="form-group"><label for="exam-status">Status</label><select id="exam-status"><option value="draft">Draft</option><option value="published">Published</option><option value="closed">Closed</option></select></div>
+          <button type="submit" class="button primary">Create Exam</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">All Exams</h2><button class="button secondary" onclick="loadExams()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exam</th><th>Course</th><th>Questions</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="exam-table-body"><tr><td colspan="6"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-users">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Users</h2><button class="button secondary" onclick="loadUsers()">Refresh</button></div>
+        <p class="section-note">Passwords are stored as one-way hashes and cannot be viewed. Use Reset Password to send a secure recovery email. New accounts register as students; change a role here to grant administrator access.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="user-table-body"><tr><td colspan="6"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-sessions">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Exam Sessions</h2><button class="button secondary" onclick="loadSessions()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Exam</th><th>Status</th><th>Score</th><th>Started</th><th>Actions</th></tr></thead>
+            <tbody id="session-table-body"><tr><td colspan="6"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-settings">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">System Settings</h2></div>
+        <form id="settings-form">
+          <div class="form-row">
+            <div class="form-group"><label for="setting-site-name">Site name</label><input id="setting-site-name" value="PRESIDO-CBT" /></div>
+            <div class="form-group"><label for="setting-pass">Default pass mark (%)</label><input id="setting-pass" type="number" min="0" max="100" value="50" /></div>
+            <div class="form-group"><label for="setting-duration">Default exam duration (minutes)</label><input id="setting-duration" type="number" min="1" value="30" /></div>
+          </div>
+          <button type="submit" class="button primary">Save Settings</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-community">
+      <div class="two-column">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">New Announcement</h2></div>
+          <form id="announcement-form">
+            <div class="form-group"><label for="announcement-title">Title</label><input id="announcement-title" name="title" required maxlength="200" /></div>
+            <div class="form-group"><label for="announcement-body">Message</label><textarea id="announcement-body" name="body" rows="4" required></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label for="announcement-audience">Audience</label>
+                <select id="announcement-audience" name="audience_type">
+                  <option value="all">All students</option>
+                  <option value="department">Department</option>
+                  <option value="level">Level</option>
+                  <option value="exam">Exam</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="announcement-audience-id">Audience ID (optional)</label><input id="announcement-audience-id" name="audience_id" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="announcement-expires">Expires (optional)</label><input id="announcement-expires" name="expires_at" type="datetime-local" /></div>
+              <div class="form-group"><label class="checkbox-label"><input type="checkbox" name="pinned" /> Pin announcement</label></div>
+            </div>
+            <button type="submit" class="button primary">Publish Announcement</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Announcements</h2></div>
+          <div id="announcements-list" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Support Ticket Inbox</h2><button class="button secondary" type="button" onclick="window.cbtInteractions?.renderAdminTickets(document.getElementById('admin-tickets-list'))">Refresh</button></div>
+        <div id="admin-tickets-list" aria-live="polite"><p class="muted">Loading…</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Feature Switches</h2></div>
+        <div id="feature-flags-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Moderation Queue</h2><button class="button secondary" type="button" onclick="window.cbtSocial?.renderAdminReports(document.getElementById('moderation-queue'))">Refresh</button></div>
+        <div id="moderation-queue" aria-live="polite"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel-logs">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Activity Logs</h2><button class="button secondary" onclick="loadLogs()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+            <tbody id="log-table-body"><tr><td colspan="4"><div class="skeleton skeleton-line wide"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Administration</h4><p>Manage academic content, exams, users, sessions, and system activity.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="exam-list.html">Exams</a></li><li><a href="results.html">Results</a></li></ul></div>
+        <div class="footer-col"><h4>System</h4><ul><li><a href="index.html">View Site</a></li><li><a href="#" onclick="window.cbtAuth.logout(); return false;">Logout</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">PRESIDO-CBT &mdash; Computer-Based Testing System</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="admin-modal-title">Questions</h3>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://js.puter.com/v2/"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/ai-generator.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+

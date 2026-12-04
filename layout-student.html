@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESIDO-CBT | Student layout starter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout-starter.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="menu-btn" data-toggle-sidebar aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="brand" href="index.html" data-home>PRESIDO-CBT</a>
+      <span class="spacer"></span>
+      <div class="menu">
+        <button class="icon-btn" data-toggle-menu aria-expanded="false" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="badge-dot">3</span>
+        </button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-label">Notifications</div>
+          <a href="#">CSC 301 Test has been assigned to you.</a>
+          <a href="#">Your exam starts tomorrow at 10:00 AM.</a>
+          <a href="#">Your CSC 301 result is ready.</a>
+          <div class="menu-foot"><a href="notifications.html">View all</a></div>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="avatar" data-toggle-menu aria-expanded="false" aria-label="Account menu">IS</button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-head"><strong>Israel Student</strong><span>student@university.edu</span></div>
+          <a href="profile.html">My Profile</a>
+          <a href="#settings">Settings</a>
+          <a href="support.html">Help</a>
+          <div class="menu-foot"><a href="index.html">Logout</a></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar" aria-label="Student navigation">
+      <nav>
+        <ul class="nav-list">
+          <li><a class="nav-item active" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="ni-label">Dashboard</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span class="ni-label">My Exams</span><span class="badge">2</span></a></li>
+          <li><a class="nav-item" href="#"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></span><span class="ni-label">Results</span></a></li>
+          <li><a class="nav-item" href="profile.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="ni-label">My Profile</span></a></li>
+          <li>
+            <button class="nav-item" data-toggle-submenu aria-expanded="false"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20a6 6 0 0 1 12 0M15 20a5 5 0 0 1 6-4"/></svg></span><span class="ni-label">Community</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            <ul class="submenu" hidden>
+              <li><a href="feed.html">Forum</a></li>
+              <li><a href="#">Study groups</a></li>
+              <li><a href="#">Leaderboard</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-item" href="notifications.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="ni-label">Announcements</span><span class="badge">1</span></a></li>
+          <li><a class="nav-item" href="support.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="ni-label">Support</span></a></li>
+        </ul>
+        <div class="sidebar-foot">
+          <ul class="nav-list">
+            <li><a class="nav-item" href="#settings"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="ni-label">Settings</span></a></li>
+            <li><a class="nav-item" href="index.html"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span><span class="ni-label">Logout</span></a></li>
+          </ul>
+          <button class="nav-item collapse-btn" data-toggle-sidebar aria-label="Collapse sidebar"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ni-label">Collapse</span></button>
+        </div>
+      </nav>
+    </aside>
+    <div class="drawer-overlay"></div>
+
+    <main class="content">
+      <div class="page-body">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#">Home</a><span class="sep">›</span><span>Dashboard</span></nav>
+        <div class="page-header">
+          <div><h1>Dashboard</h1><p class="muted">Welcome back, Israel.</p></div>
+          <div class="page-actions"><button class="button primary">Start Exam</button></div>
+        </div>
+        <p class="muted">Replace this content with your page. Card grids, tables, and charts go here. Tab order follows visual order; <kbd>Esc</kbd> closes drawers and menus.</p>
+      </div>
+    </main>
+
+    <nav class="tabbar" aria-label="Mobile navigation">
+      <a class="active" href="#"><svg class="t-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+      <a href="#"><svg class="t-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exams</a>
+      <a href="#"><svg class="t-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Results</a>
+      <a href="chat.html"><svg class="t-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</a>
+      <a href="profile.html"><svg class="t-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</a>
+    </nav>
+  </div>
+
+  <script src="js/layout-starter.js"></script>
+</body>
+</html>
