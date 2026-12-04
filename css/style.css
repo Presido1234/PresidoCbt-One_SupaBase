@@ -1239,3 +1239,29 @@ p + p { margin-top: 1rem; }
   .password-toggle, .modal-tab { min-height: 44px; }
   .form-group input, .form-group select, .form-group textarea { font-size: 16px; min-height: 44px; }
 }
+
+/* ---- Stronger tablet/phone responsiveness ---- */
+@media (max-width: 768px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .container, .page, .exam-wrap { width: 100%; max-width: 100%; padding-left: 16px; padding-right: 16px; }
+  .card, .auth-card, .hero-panel, .stat-card, .modal { width: auto; max-width: 100%; }
+  .hero { padding-top: 40px; padding-bottom: 40px; }
+  .hero h1 { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+  h1 { font-size: clamp(1.4rem, 6vw, 1.9rem); }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+  .section-head { max-width: 100%; }
+  .nav-actions { gap: 8px; }
+  .nav-actions .button { padding: 10px 14px; }
+  .navbar .container { padding: 10px 16px; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  .modal-overlay { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+}
+@media (max-width: 480px) {
+  .container, .page { padding-left: 14px; padding-right: 14px; }
+  .card, .auth-card { padding: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .button, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger { width: 100%; justify-content: center; }
+  .nav-actions .button { width: auto; }
+  .password-toggle { width: auto; min-width: 64px; }
+  .button.icon, button.icon, .btn-icon { width: 44px; height: 44px; }
+}
