@@ -1197,3 +1197,45 @@ p + p { margin-top: 1rem; }
 /* ---- In-page brand icon ---- */
 .nav-brand { display: inline-flex; align-items: center; gap: 10px; }
 .nav-brand-icon { display: block; border-radius: 7px; }
+
+/* ---- Mobile responsiveness ---- */
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, svg, video, canvas { max-width: 100%; height: auto; }
+  * { min-width: 0; }
+
+  .container { padding-left: 16px; padding-right: 16px; }
+  .card { padding: 18px; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .section-header { margin-top: 28px; margin-bottom: 20px; }
+  .page { padding-left: 16px; padding-right: 16px; }
+
+  /* collapse multi-column layouts to one column */
+  .form-row,
+  .two-column,
+  .register-form,
+  .form-grid,
+  .grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 { grid-template-columns: 1fr; }
+  .register-form .span-2 { grid-column: auto; }
+  .hero .container { grid-template-columns: 1fr; gap: 28px; }
+
+  /* tables scroll horizontally instead of overflowing */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* navigation + actions wrap */
+  .navbar .container { flex-wrap: wrap; gap: 10px; }
+  .nav-menu { flex-wrap: wrap; }
+  .nav-actions { flex-wrap: wrap; gap: 8px; }
+
+  /* modals fit the viewport */
+  .modal-overlay { padding: 12px; }
+  .modal { width: 100%; max-width: 96vw; padding: 20px; }
+
+  /* comfortable tap targets; 16px inputs avoid iOS zoom */
+  .button, button, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger,
+  .password-toggle, .modal-tab { min-height: 44px; }
+  .form-group input, .form-group select, .form-group textarea { font-size: 16px; min-height: 44px; }
+}
