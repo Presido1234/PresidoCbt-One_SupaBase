@@ -106,6 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
 
+  const savedEmail = localStorage.getItem('cbtSavedEmail');
+  if (savedEmail) {
+    const emailInput = document.getElementById('login-email');
+    const saveBox = document.getElementById('save-password');
+    if (emailInput && !emailInput.value) emailInput.value = savedEmail;
+    if (saveBox) saveBox.checked = true;
+  }
+
   loginForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = loginForm.querySelector('button[type="submit"]');
@@ -113,10 +121,20 @@ document.addEventListener('DOMContentLoaded', () => {
     button.disabled = true;
     button.textContent = 'Signing in...';
     try {
-      const user = await login(
-        document.getElementById('login-email').value.trim(),
-        document.getElementById('login-password').value,
-      );
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const user = await login(email, password);
+      const savePassword = document.getElementById('save-password')?.checked;
+      if (savePassword) {
+        localStorage.setItem('cbtSavedEmail', email);
+        try {
+          if (navigator.credentials && window.PasswordCredential) {
+            await navigator.credentials.store(new window.PasswordCredential({ id: email, name: user?.full_name || email, password }));
+          }
+        } catch { }
+      } else {
+        localStorage.removeItem('cbtSavedEmail');
+      }
       location.href = portalFor(user);
     } catch (error) {
       window.showAuthMessage?.('auth-message', error.message || 'Login failed');

@@ -1303,3 +1303,13 @@ p + p { margin-top: 1rem; }
   }
   body.nav-open { overflow: hidden; }
 }
+
+/* ---- Auth modal scrollable with the page ---- */
+.modal-overlay { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#auth-modal .modal { max-height: none; overflow-y: visible; margin-top: auto; margin-bottom: auto; }
+#auth-modal { overscroll-behavior: contain; }
+body { /* do not lock index scrolling when the auth modal opens */ }
+@media (max-width: 480px) {
+  #auth-modal { align-items: flex-start; padding: 16px; }
+  #auth-modal .modal { margin-top: 8px; margin-bottom: 8px; max-width: 96%; }
+}
