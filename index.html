@@ -16,7 +16,10 @@
   <nav class="navbar" aria-label="Main navigation">
     <div class="container">
       <a href="index.html" class="nav-brand"><img class="nav-brand-icon" src="favicon.svg" width="28" height="28" alt="" />PRESIDO-CBT</a>
-      <ul class="nav-menu">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="#features">Features</a></li>
         <li><a href="#how-it-works">How it works</a></li>
          <li><a href="#integrity">Exam integrity</a></li>
@@ -28,6 +31,7 @@
       </div>
     </div>
   </nav>
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
 
   <main id="main">
     <section class="hero home-hero">
@@ -313,6 +317,24 @@
     }
 
     function closeAuth() { document.getElementById('auth-modal').style.display = 'none'; }
+
+    (function () {
+      const navToggle = document.getElementById('nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      const navOverlay = document.getElementById('nav-overlay');
+      if (!navToggle || !navMenu) return;
+      const setNav = (open) => {
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navMenu.classList.toggle('open', open);
+        document.body.classList.toggle('nav-open', open);
+        if (navOverlay) navOverlay.hidden = !open;
+      };
+      navToggle.addEventListener('click', () => setNav(!navMenu.classList.contains('open')));
+      navOverlay?.addEventListener('click', () => setNav(false));
+      navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNav(false)));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setNav(false); });
+    })();
 
     document.getElementById('auth-modal').addEventListener('click', (event) => {
       if (event.target === event.currentTarget) closeAuth();
