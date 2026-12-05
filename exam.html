@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
   <title>Take Exam | PRESIDO-CBT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +46,7 @@
               <span id="font-label" class="small muted">18px</span>
               <button id="font-up" class="button secondary" aria-label="Increase question text size">A+</button>
             </div>
+            <button id="flag-btn" class="button secondary" aria-label="Flag this question for review" title="Flag question">&#128680;</button>
             <div class="timer" id="timer" role="timer" aria-label="Time remaining">00:00</div>
           </div>
         </div>
@@ -89,7 +91,15 @@
         <p class="muted" id="done-message">Your answers have been submitted.</p>
         <div class="result-score" id="done-score"></div>
         <div id="done-status"></div>
+        <button id="review-btn" class="button secondary" style="margin-top:12px;display:none;">Review Answers</button>
         <a href="index.html" id="done-link" class="button primary">Return to Portal</a>
+      </div>
+      <div id="exam-review" style="display:none;" class="card">
+        <div class="card-header">
+          <h3 class="card-title">Answer Review</h3>
+          <button id="close-review" class="button ghost">Close Review</button>
+        </div>
+        <div id="review-list"></div>
       </div>
     </div>
   </main>
@@ -121,6 +131,10 @@
     const navToggle = document.getElementById('nav-toggle');
     const saveIndicator = document.getElementById('save-indicator');
     const timeWarning = document.getElementById('time-warning');
+    const reviewBtn = document.getElementById('review-btn');
+    const examReview = document.getElementById('exam-review');
+    const closeReview = document.getElementById('close-review');
+    const reviewList = document.getElementById('review-list');
 
     let user;
     let course;
@@ -134,6 +148,7 @@
     let submitted = false;
     let saveIndicatorTimer = null;
     let questionFontSize = Number(localStorage.getItem('questionFontSize')) || 18;
+    let flagged = new Set();
 
     function initials(name = '') {
       return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase() || 'ST';
@@ -292,8 +307,9 @@
       questionNavGrid.innerHTML = questions.map((question, index) => {
         const answered = Boolean(answers[question.id]);
         const current = index === currentIndex;
-        const classes = ['question-nav-btn', answered ? 'answered' : '', current ? 'current' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="${classes}" data-index="${index}" aria-label="Question ${index + 1}${answered ? ', answered' : ', unanswered'}${current ? ', current' : ''}"${current ? ' aria-current="true"' : ''}>${index + 1}</button>`;
+        const isFlagged = flagged.has(question.id);
+        const classes = ['question-nav-btn', answered ? 'answered' : '', current ? 'current' : '', isFlagged ? 'flagged' : ''].filter(Boolean).join(' ');
+        return `<button type="button" class="${classes}" data-index="${index}" aria-label="Question ${index + 1}${answered ? ', answered' : ', unanswered'}${current ? ', current' : ''}${isFlagged ? ', flagged' : ''}"${current ? ' aria-current="true"' : ''}>${index + 1}</button>`;
       }).join('');
     }
 
@@ -323,6 +339,11 @@
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === questions.length - 1;
       submitBtn.style.display = currentIndex === questions.length - 1 ? 'inline-flex' : 'none';
+      const flagBtn = document.getElementById('flag-btn');
+      if (flagBtn) {
+        flagBtn.classList.toggle('active', flagged.has(questions[currentIndex].id));
+        flagBtn.setAttribute('aria-pressed', String(flagged.has(questions[currentIndex].id)));
+      }
       renderNavigator();
     }
 
@@ -401,13 +422,60 @@
       document.getElementById('done-message').textContent = auto
         ? 'Time expired and your answers were submitted automatically.'
         : 'Your answers have been submitted successfully.';
+      reviewBtn.style.display = 'inline-block';
+    }
+
+    function renderReview() {
+      reviewList.innerHTML = questions.map((question, index) => {
+        const userAnswer = answers[question.id] || '—';
+        const correct = userAnswer === question.correct_answer;
+        const esc = window.escapeHtml || ((value) => String(value ?? ''));
+        return `
+          <div class="question-review" style="margin-bottom:16px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;">
+              <strong>Question ${index + 1}</strong>
+              <span class="badge ${correct ? 'badge-pass' : 'badge-fail'}">${correct ? 'Correct' : 'Incorrect'}</span>
+            </div>
+            <div style="margin-bottom:8px;font-weight:600;line-height:1.5;">${index + 1}. ${esc(question.question_text)}</div>
+            <div style="margin-bottom:8px;font-size:0.9rem;color:var(--muted);">
+              Your answer: <strong style="color:${correct ? 'var(--green-700)' : 'var(--danger)'}">${userAnswer}</strong>
+              ${!correct ? `<span style="margin-left:8px;color:var(--green-700);">Correct: ${question.correct_answer}</span>` : ''}
+            </div>
+            ${question.explanation ? `<div style="margin-top:8px;padding:10px;background:var(--green-50);border-radius:var(--radius-sm);font-size:0.9rem;color:var(--muted);"><strong>Explanation:</strong> ${esc(question.explanation)}</div>` : ''}
+          </div>`;
+      }).join('');
     }
 
     prevBtn.addEventListener('click', () => window.changeQuestion(-1));
     nextBtn.addEventListener('click', () => window.changeQuestion(1));
     submitBtn.addEventListener('click', () => submitExam(false));
+    reviewBtn.addEventListener('click', () => {
+      document.getElementById('exam-done').querySelector('.exam-result-card').style.display = 'none';
+      examReview.style.display = 'block';
+      renderReview();
+    });
+    closeReview.addEventListener('click', () => {
+      examReview.style.display = 'none';
+      document.getElementById('exam-done').querySelector('.exam-result-card').style.display = 'block';
+    });
     document.getElementById('font-down').addEventListener('click', () => { questionFontSize -= 1; applyFontSize(); });
     document.getElementById('font-up').addEventListener('click', () => { questionFontSize += 1; applyFontSize(); });
+    document.getElementById('flag-btn').addEventListener('click', () => {
+      const q = questions[currentIndex];
+      if (!q) return;
+      if (flagged.has(q.id)) {
+        flagged.delete(q.id);
+        document.getElementById('flag-btn').classList.remove('active');
+        document.getElementById('flag-btn').setAttribute('aria-pressed', 'false');
+        showSaveState('Flag removed');
+      } else {
+        flagged.add(q.id);
+        document.getElementById('flag-btn').classList.add('active');
+        document.getElementById('flag-btn').setAttribute('aria-pressed', 'true');
+        showSaveState('Flagged for review');
+      }
+      renderNavigator();
+    });
     navToggle.addEventListener('click', () => toggleNavigator());
     questionNavGrid.addEventListener('click', (event) => {
       const button = event.target.closest('[data-index]');
@@ -441,5 +509,6 @@
 
     init();
   </script>
+<script src="js/theme.js"></script>
 </body>
 </html>

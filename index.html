@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
   <title>PRESIDO-CBT | University Computer-Based Testing</title>
   <meta name="description" content="PRESIDO-CBT is a secure computer-based testing portal. Students sit timed, auto-graded exams in the browser; administrators manage courses, question banks, exams, users, and sessions from one dashboard." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -244,51 +245,65 @@
 
         <div class="tab-panel active" id="panel-login">
           <form id="login-form">
-            <div class="form-group">
-              <label for="login-email">Email</label>
-              <input id="login-email" type="email" autocomplete="email" placeholder="presido@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
-            </div>
-            <div class="form-group">
-              <label for="login-password">Password</label>
-              <div class="password-input">
-                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-                <button type="button" class="password-toggle" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">Show</button>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" autocomplete="email" placeholder="presido@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
               </div>
             </div>
-            <div class="form-group form-group-inline">
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="password-input">
+                  <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                  <button type="button" class="password-toggle" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
+              </div>
+            </div>
+            <div class="auth-block form-group-inline">
               <label class="checkbox-label"><input type="checkbox" id="save-password" name="save-password" /> Save password</label>
             </div>
             <button type="submit" class="button primary" style="width:100%;">Login</button>
           </form>
-          <p class="section-note"><a href="#" id="forgot-password" onclick="return false;">Forgot password?</a></p>
+          <p class="section-note"><a href="forgot-password.html" id="forgot-password">Forgot password?</a></p>
         </div>
 
         <div class="tab-panel" id="panel-register">
           <form id="register-form" class="register-form">
-            <div class="form-group span-2">
-              <label for="register-name">Full name</label>
-              <input id="register-name" name="full_name" autocomplete="name" placeholder="e.g. Ada Lovelace" required />
-            </div>
-            <div class="form-group span-2">
-              <label for="register-email">Email</label>
-              <input id="register-email" name="email" type="email" autocomplete="email" placeholder="presido@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
-            </div>
-            <div class="form-group span-2">
-              <label for="register-phone">Phone number</label>
-              <input id="register-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 08139394565" pattern="[0-9]{11}" maxlength="11" title="Enter an 11-digit phone number" />
-            </div>
-            <div class="form-group">
-              <label for="register-password">Password</label>
-              <div class="password-input">
-                <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
-                <button type="button" class="password-toggle" data-toggle-password="register-password" aria-pressed="false" aria-label="Show password">Show</button>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="register-name">Full name</label>
+                <input id="register-name" name="full_name" autocomplete="name" placeholder="e.g. Ada Lovelace" required />
               </div>
             </div>
-            <div class="form-group">
-              <label for="register-confirm">Confirm password</label>
-              <div class="password-input">
-                <input id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required />
-                <button type="button" class="password-toggle" data-toggle-password="register-confirm" aria-pressed="false" aria-label="Show password">Show</button>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="register-email">Email</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" placeholder="presido@gmail.com" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Enter a valid @gmail.com email address" required />
+              </div>
+            </div>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="register-phone">Phone number</label>
+                <input id="register-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 08139394565" pattern="[0-9]{11}" maxlength="11" title="Enter an 11-digit phone number" />
+              </div>
+            </div>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <div class="password-input">
+                  <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+                  <button type="button" class="password-toggle" data-toggle-password="register-password" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
+              </div>
+            </div>
+            <div class="auth-block">
+              <div class="form-group">
+                <label for="register-confirm">Confirm password</label>
+                <div class="password-input">
+                  <input id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required />
+                  <button type="button" class="password-toggle" data-toggle-password="register-confirm" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
               </div>
             </div>
             <button type="submit" class="button primary block span-2">Create Account</button>
@@ -346,15 +361,6 @@
       if (event.key === 'Escape') closeAuth();
     });
 
-    document.getElementById('forgot-password')?.addEventListener('click', async () => {
-      const email = document.getElementById('login-email').value.trim();
-      try {
-        await window.cbtAuth.forgotPassword(email);
-        window.showAuthMessage?.('auth-message', 'Check your email for a password reset link.', 'success');
-      } catch (error) {
-        window.showAuthMessage?.('auth-message', error.message || 'Could not send reset email.');
-      }
-    });
 
     window.supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN') {
@@ -373,5 +379,6 @@
         <button class="button ghost" onclick="window.cbtAuth.logout()">Logout</button>`;
     })();
   </script>
+<script src="js/theme.js"></script>
 </body>
 </html>

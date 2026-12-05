@@ -159,12 +159,17 @@ document.addEventListener('DOMContentLoaded', () => {
     button.disabled = true;
     button.textContent = 'Creating account...';
     try {
-      await registerStudent(
+      const data = await registerStudent(
         document.getElementById('register-name').value.trim(),
         document.getElementById('register-email').value.trim(),
         password,
         document.getElementById('register-phone').value.trim(),
       );
+      if (!data?.session) {
+        registerForm.reset();
+        window.showAuthMessage?.('auth-message', 'Account created. Check your email to confirm before logging in.', 'success');
+        return;
+      }
       registerForm.reset();
       window.showAuthMessage?.('auth-message', 'Account created. You can now log in.', 'success');
     } catch (error) {
