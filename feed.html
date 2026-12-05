@@ -29,6 +29,15 @@
     </div>
 
     <section class="card">
+      <div class="card-header"><h2 class="card-title">Find People</h2><p class="section-note">Search available users and add friends.</p></div>
+      <form id="feed-friend-search-form" class="form-row">
+        <div class="form-group"><input id="feed-friend-search-input" placeholder="Search by name…" aria-label="Search users by name" /></div>
+        <button type="submit" class="button primary">Search</button>
+      </form>
+      <div id="feed-friend-search-results" aria-live="polite"><p class="muted">Loading users…</p></div>
+    </section>
+
+    <section class="card">
       <form id="post-form">
         <div class="form-group"><textarea name="body" rows="3" maxlength="4000" placeholder="What's on your mind?" required></textarea></div>
         <div class="form-row">

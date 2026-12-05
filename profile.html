@@ -58,12 +58,12 @@
     <div id="own-friend-management" hidden>
       <div class="two-column">
         <section class="card">
-          <div class="card-header"><h2 class="card-title">Add Friend</h2></div>
+          <div class="card-header"><h2 class="card-title">Add Friend</h2><p class="section-note">Search available users and add friends.</p></div>
           <form id="friend-search-form" class="form-row">
-            <div class="form-group"><input id="friend-search-input" placeholder="Search by name…" required /></div>
+            <div class="form-group"><input id="friend-search-input" placeholder="Search by name…" aria-label="Search users by name" /></div>
             <button type="submit" class="button primary">Search</button>
           </form>
-          <div id="friend-search-results" aria-live="polite"></div>
+          <div id="friend-search-results" aria-live="polite"><p class="muted">Loading users…</p></div>
         </section>
 
         <section class="card">

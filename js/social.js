@@ -85,6 +85,15 @@
     return (data || []).filter((p) => p.id !== u?.id);
   }
 
+  async function listSuggestedUsers(limit = 12) {
+    const u = await currentUser();
+    let query = db().from('public_profiles').select('*').order('full_name', { ascending: true }).limit(limit);
+    if (u?.id) query = query.neq('id', u.id);
+    const { data, error } = await query;
+    if (error) throw error;
+    return data || [];
+  }
+
   async function friendshipWith(otherId) {
     const u = await currentUser();
     if (!u) return null;
@@ -387,6 +396,61 @@
     }
   }
 
+  async function renderPeopleResults(container, users, emptyMessage = 'No users found.') {
+    if (!container) return;
+    const u = await currentUser();
+    const rows = await Promise.all((users || []).map(async (p) => {
+      const friendship = await friendshipWith(p.id);
+      return { profile: p, friendship };
+    }));
+    container.innerHTML = rows.map(({ profile: p, friendship }) => {
+      let action = `<button type="button" class="button primary" data-add="${esc(p.id)}">Add Friend</button>`;
+      if (friendship?.status === 'accepted') action = `<span class="badge">Friends</span>`;
+      else if (friendship?.status === 'pending' && friendship.requester_id === u?.id) action = `<button type="button" class="button ghost" data-cancel="${esc(friendship.id)}">Requested · Cancel</button>`;
+      else if (friendship?.status === 'pending' && friendship.addressee_id === u?.id) action = `<button type="button" class="button primary" data-accept="${esc(friendship.id)}">Accept</button>`;
+      return `
+        <article class="friend-card">
+          <a class="post-author" href="profile.html?id=${esc(p.id)}">${avatarHtml(p, 40)}<strong>${esc(p.full_name || 'User')}</strong></a>
+          <span class="friend-actions">${action}</span>
+        </article>`;
+    }).join('') || `<p class="muted">${esc(emptyMessage)}</p>`;
+
+    container.querySelectorAll('[data-add]').forEach((btn) => btn.addEventListener('click', async () => {
+      try { await sendFriendRequest(btn.dataset.add); window.showToast?.('Friend request sent.', 'success'); btn.replaceWith(Object.assign(document.createElement('span'), { className: 'badge', textContent: 'Requested' })); }
+      catch (e) { window.showToast?.(e.message || 'Could not send request.', 'error'); }
+    }));
+    container.querySelectorAll('[data-cancel]').forEach((btn) => btn.addEventListener('click', async () => {
+      try { await cancelFriendRequest(btn.dataset.cancel); window.showToast?.('Request canceled.', 'success'); btn.closest('.friend-card')?.querySelector('.friend-actions')?.replaceChildren(Object.assign(document.createElement('button'), { type:'button', className:'button primary', dataset:{ add: rows.find(r => r.friendship?.id === btn.dataset.cancel)?.profile?.id || '' }, textContent:'Add Friend' })); location.reload(); }
+      catch (e) { window.showToast?.(e.message || 'Could not cancel.', 'error'); }
+    }));
+    container.querySelectorAll('[data-accept]').forEach((btn) => btn.addEventListener('click', async () => {
+      try { await respondFriendRequest(btn.dataset.accept, true); window.showToast?.('Friend request accepted.', 'success'); btn.closest('.friend-card')?.querySelector('.friend-actions')?.replaceChildren(Object.assign(document.createElement('span'), { className:'badge', textContent:'Friends' })); }
+      catch (e) { window.showToast?.(e.message || 'Could not accept.', 'error'); }
+    }));
+  }
+
+  async function wirePeopleSearch(formId, inputId, resultsId) {
+    const form = $(formId);
+    const input = $(inputId);
+    const results = $(resultsId);
+    if (!form || !input || !results) return;
+    const run = async () => {
+      const term = input.value.trim();
+      try {
+        const users = term ? await searchUsers(term) : await listSuggestedUsers();
+        await renderPeopleResults(results, users, term ? 'No users found.' : 'No users available yet.');
+      } catch (e) {
+        results.innerHTML = `<p class="muted">${esc(e.message || 'Could not load users.')}</p>`;
+      }
+    };
+    form.addEventListener('submit', async (event) => { event.preventDefault(); await run(); });
+    input.addEventListener('input', () => {
+      clearTimeout(input._searchTimer);
+      input._searchTimer = setTimeout(run, 300);
+    });
+    await run();
+  }
+
   async function initFeedPage() {
     const user = await window.cbtAuth?.initAuth?.();
     if (!user) { location.href = window.cbtAuth.loginPath(); return; }
@@ -410,6 +474,7 @@
     });
 
     renderFeed($('feed-list'));
+    wirePeopleSearch('feed-friend-search-form', 'feed-friend-search-input', 'feed-friend-search-results');
   }
 
   async function initProfilePage() {
@@ -458,20 +523,7 @@
       renderRequests($('incoming-requests'), $('outgoing-requests'));
       renderFriends($('friends-list'));
 
-      $('friend-search-form')?.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const results = await searchUsers($('friend-search-input').value);
-        const box = $('friend-search-results');
-        box.innerHTML = results.map((p) => `
-          <article class="friend-card">
-            <a class="post-author" href="profile.html?id=${esc(p.id)}">${avatarHtml(p, 40)}<strong>${esc(p.full_name || 'User')}</strong></a>
-            <button type="button" class="button primary" data-add="${esc(p.id)}">Add Friend</button>
-          </article>`).join('') || '<p class="muted">No users found.</p>';
-        box.querySelectorAll('[data-add]').forEach((btn) => btn.addEventListener('click', async () => {
-          try { await sendFriendRequest(btn.dataset.add); window.showToast?.('Friend request sent.', 'success'); btn.disabled = true; btn.textContent = 'Requested'; }
-          catch (e) { window.showToast?.(e.message || 'Could not send request.', 'error'); }
-        }));
-      });
+      wirePeopleSearch('friend-search-form', 'friend-search-input', 'friend-search-results');
     } else {
       const actions = $('profile-friend-actions');
       if (actions) {
@@ -521,7 +573,7 @@
 
   window.cbtSocial = {
     currentUser, uploadImage, uploadAvatar, removeAvatar, updateMyProfile,
-    profileById, searchUsers, friendshipWith,
+    profileById, searchUsers, listSuggestedUsers, friendshipWith,
     sendFriendRequest, respondFriendRequest, cancelFriendRequest, unfriend,
     listFriends, listIncomingRequests, listOutgoingRequests,
     createPost, deletePost, listFeed, listUserPosts, toggleLike, listComments, addComment, deleteComment,
